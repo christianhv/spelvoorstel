@@ -1194,6 +1194,8 @@ const stage = document.getElementById('stage');
 const counter = document.getElementById('counter');
 const homeBtn = document.getElementById('homeBtn');
 homeBtn.addEventListener('click', ()=>goTo(SLIDES.findIndex(x=>x.kind==='toc')));
+function fitScreen(){ try { const z = Math.max(1, Math.min(window.innerWidth/1240, window.innerHeight/950, 1.6)); document.documentElement.style.zoom = z > 1.02 ? z.toFixed(3) : ''; } catch(e){} }
+window.addEventListener('resize', fitScreen); fitScreen();
 const dotsWrap = document.getElementById('dots');
 let current = 0;
 
