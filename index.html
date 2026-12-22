@@ -61,12 +61,12 @@
 
   .stage{position:relative;min-height:560px;}
   .slide{display:none;}
-  .slide.cover.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:62vh;padding:48px clamp(24px,6vw,72px);border-radius:14px;background:#306020;color:#fff;border-bottom:10px solid #101010;gap:6px;}
+  .slide.cover.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:calc(62vh / var(--z,1));padding:48px clamp(24px,6vw,72px);border-radius:14px;background:#306020;color:#fff;border-bottom:10px solid #101010;gap:6px;}
   .slide.cover .kicker{background:var(--orange);color:var(--orange-ink);border-radius:99px;padding:4px 14px;opacity:1 !important;}
   .slide.cover .kicker{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85;}
   .slide.cover h1{font-family:var(--head);font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:.25em 0 .2em;color:#fff;}
   .slide.cover .sub{font-size:1.2rem;max-width:560px;line-height:1.45;opacity:.95;}
-  .slide.toc-slide.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:60vh;max-width:640px;margin:0 auto;}
+  .slide.toc-slide.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:calc(60vh / var(--z,1));max-width:640px;margin:0 auto;}
   .slide.toc-slide h2{font-family:var(--head);font-weight:600;font-size:2.2rem;margin:0 0 18px;}
   .slide.toc-slide ul{list-style:none;margin:0;padding:0;width:100%;}
   .slide.toc-slide ul{background:var(--panel);border:1px solid var(--card-line);border-radius:14px;padding:6px 18px;}
@@ -1197,7 +1197,7 @@ const stage = document.getElementById('stage');
 const counter = document.getElementById('counter');
 const homeBtn = document.getElementById('homeBtn');
 homeBtn.addEventListener('click', ()=>goTo(SLIDES.findIndex(x=>x.kind==='toc')));
-function fitScreen(){ try { const z = Math.max(1, Math.min(window.innerWidth/1240, window.innerHeight/950, 1.6)); document.documentElement.style.zoom = z > 1.02 ? z.toFixed(3) : ''; } catch(e){} }
+function fitScreen(){ try { const z = Math.max(1, Math.min(window.innerWidth/1300, window.innerHeight/1000, 1.5)); document.documentElement.style.zoom = z > 1.02 ? z.toFixed(3) : ''; document.documentElement.style.setProperty('--z', z > 1.02 ? z.toFixed(3) : '1'); } catch(e){} }
 window.addEventListener('resize', fitScreen); fitScreen();
 const dotsWrap = document.getElementById('dots');
 let current = 0;
