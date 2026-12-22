@@ -48,6 +48,9 @@
   .top-inner{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;}
   .top-band h1{font-size:clamp(24px,3.2vw,32px);line-height:1.05;margin:0;color:#fff;}
   .top-band .sub{font-size:13px;opacity:.88;margin-top:2px;}
+  .top-right{display:flex;align-items:center;gap:10px}
+  .homebtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 12px;cursor:pointer}
+  .homebtn:hover{background:rgba(255,255,255,.28)}
   .top-band .counter{font-size:13px;opacity:.9;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 14px;font-weight:600;}
   .tabs{display:flex;gap:4px;max-width:1180px;margin:8px auto 0;overflow-x:auto;}
   .tabs button{background:none;border:none;color:#fff;padding:8px 14px;border-radius:10px 10px 0 0;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;}
@@ -229,7 +232,7 @@
 <header class="top-band">
   <div class="top-inner">
     <div><h1>Spelvoorstel 4-2-3-1</h1><div class="sub">Basisopstelling 11v11 · onze categorie</div></div>
-    <span class="counter" id="counter">1 / 8</span>
+    <span class="top-right"><button class="homebtn" id="homeBtn" title="Naar de inhoud" aria-label="Naar de inhoud"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Inhoud</span></button><span class="counter" id="counter">1 / 8</span></span>
   </div>
 </header>
 
@@ -1189,6 +1192,8 @@ const SLIDES = [
 // ---------- render ----------
 const stage = document.getElementById('stage');
 const counter = document.getElementById('counter');
+const homeBtn = document.getElementById('homeBtn');
+homeBtn.addEventListener('click', ()=>goTo(SLIDES.findIndex(x=>x.kind==='toc')));
 const dotsWrap = document.getElementById('dots');
 let current = 0;
 
@@ -1385,6 +1390,7 @@ function goTo(index){
   stage.appendChild(section);
   animate(section);
   counter.textContent = `${current+1} / ${SLIDES.length}`;
+  homeBtn.style.visibility = (SLIDES[current].kind==='cover'||SLIDES[current].kind==='toc') ? 'hidden' : 'visible';
   document.getElementById('prevBtn').disabled = current === 0;
   document.getElementById('nextBtn').disabled = current === SLIDES.length - 1;
   renderDots();
