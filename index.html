@@ -684,7 +684,7 @@ function exCone(x,y){ return `<polygon class="fade" data-delay="0" points="${x},
 function exOpp(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" cx="${x}" cy="${y}" r="19" fill="#2b4a7a" stroke="#fff" stroke-width="2"/>`; }
 function exBall(x,y,delay=0){ return `<circle class="ball-dot fade" data-delay="${delay}" cx="${x}" cy="${y}" r="8"/>`; }
 function exTxt(x,y,t,delay=0){ return `<text class="fade" data-delay="${delay}" x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="3" paint-order="stroke">${t}</text>`; }
-function exPass(x1,y1,x2,y2,delay){ return `<line class="shape draw pass-line" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:3.5"/>`; }
+function exPass(x1,y1,x2,y2,delay,col){ return `<line class="shape draw pass-line" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:3.5${col?';stroke:'+col:''}"/>`; }
 const OPPLINE='#B565FF';
 function mk(col){ return col===OPPLINE ? 'url(#arrowOpp)' : 'url(#arrow)'; }
 function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="${mk(col)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
@@ -714,7 +714,7 @@ function exOverlay(){
     // b) 1v1
     + exDribble(48,540,92,640,1500,OPPLINE) + exMove(40,772,92,672,1500)
     // c) diepe pass, herstel binnendoor, afwerking
-    + exMove(62,526,24,700,2100,false,OPPLINE) + exPass(190,636,130,872,2100) + exMove(92,690,160,730,2600,true) + exMove(160,730,150,810,3000,true)
+    + exMove(62,526,24,700,2100,false,OPPLINE) + exPass(190,636,130,872,2100,OPPLINE) + exMove(92,690,160,730,2600,true) + exMove(160,730,150,810,3000,true)
     + exShot(125,892,200,848,2600,OPPLINE);
 }
 
@@ -1435,6 +1435,22 @@ function backward(){
   else goTo(current-1);
 }
 
+
+// punt van elke pijl krijgt de kleur van zijn eigen lijn
+function colorArrows(root){
+  const defs = document.querySelector('svg[aria-hidden] defs');
+  root.querySelectorAll('[marker-end]').forEach(el=>{
+    const m = /url\(#(arrowS?)(?:-[0-9a-f]+)?\)/.exec(el.getAttribute('marker-end')); if (!m) return;
+    const base = m[1], col = getComputedStyle(el).stroke;
+    if (!col || col === 'none') return;
+    const key = base + '-' + col.replace(/[^0-9a-z]/gi,'');
+    if (!document.getElementById(key)){
+      const src = document.getElementById(base), mk = src.cloneNode(true);
+      mk.id = key; mk.querySelector('path').setAttribute('fill', col); defs.appendChild(mk);
+    }
+    el.setAttribute('marker-end', 'url(#' + key + ')');
+  });
+}
 function goTo(index){
   stepState = 0;
   current = Math.max(0, Math.min(SLIDES.length - 1, index));
@@ -1442,6 +1458,7 @@ function goTo(index){
   const section = buildSlideDOM(SLIDES[current], current);
   section.classList.add('active');
   stage.appendChild(section);
+  colorArrows(section);
   if (SLIDES[current].kind === 'toc' && /(^|\.)github\.io$|^$/.test(location.hostname)) stage.insertAdjacentHTML('beforeend', '<a class="pdf-dl" href="Spelvoorstel-4-2-3-1.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span>PDF downloaden</span></a>');
   animate(section);
   counter.textContent = `${current+1} / ${SLIDES.length}`;
