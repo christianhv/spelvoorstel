@@ -685,15 +685,15 @@ function exOpp(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" 
 function exBall(x,y,delay=0){ return `<circle class="ball-dot fade" data-delay="${delay}" cx="${x}" cy="${y}" r="8"/>`; }
 function exTxt(x,y,t,delay=0){ return `<text class="fade" data-delay="${delay}" x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="3" paint-order="stroke">${t}</text>`; }
 function exPass(x1,y1,x2,y2,delay,col){ return `<line class="shape draw pass-line" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:3.5${col?';stroke:'+col:''}"/>`; }
-const OPPLINE='#B565FF';
+const OPPLINE='#B565FF', EXMOVE='#FFD23F';
 function mk(col){ return col===OPPLINE ? 'url(#arrowOpp)' : 'url(#arrow)'; }
-function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="${mk(col)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
+function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="${mk(col)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||EXMOVE};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
 function exDribble(x1,y1,x2,y2,delay,col){
   const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,k=Math.max(2,Math.round(L/24));
   let d='';
   for(let i=0;i<=60;i++){const t=i/60*L,env=Math.min(1,t/10)*Math.min(1,(L-t)/20),o=7*env*Math.sin(2*Math.PI*k*t/L);
     d+=(i?' L ':'M ')+(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);}
-  return `<path class="shape draw" data-delay="${delay}" marker-end="${mk(col)}" d="${d}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>`;
+  return `<path class="shape draw" data-delay="${delay}" marker-end="${mk(col)}" d="${d}" style="fill:none;stroke:${col||EXMOVE};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>`;
 }
 function exShot(x1,y1,x2,y2,delay,col){
   const c=col||'var(--hl)',dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,bx=x2-ux*16,by=y2-uy*16,o=3.6;
