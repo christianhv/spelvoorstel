@@ -107,9 +107,12 @@
   .dual-pitch{display:flex;align-items:center;justify-content:center;gap:16px;
     animation:fadeInUp .5s ease both;width:100%;}
   .mini{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto;}
-  .mini svg{width:100%;max-width:210px;height:auto;display:block;}
-  .dual-pitch.triple{gap:28px;}
-  .dual-pitch.triple .mini svg{max-width:176px;}
+  .mini svg{width:100%;max-width:300px;height:auto;display:block;}
+  .dual-pitch.triple{gap:20px;}
+  .dual-pitch.triple .mini svg{max-width:250px;}
+  .slide:has(.dual-pitch) .panel-text{flex:0 0 330px;}
+  .slide:has(.dual-pitch) .panel-pitch{min-width:0;}
+  .mini{flex:1 1 0;min-width:0;}
   .mini-label{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center;}
   .new-legend{font-size:.8rem;color:var(--ink);font-weight:600;text-align:center;}
   .count-badge{font-family:var(--head);font-size:1.05rem;font-weight:700;
