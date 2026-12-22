@@ -73,6 +73,9 @@
   .slide.toc-slide a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid rgba(100,115,100,.35);cursor:pointer;color:var(--ink);font-size:1.15rem;}
   .slide.toc-slide a:hover{color:var(--txt-accent);border-bottom-color:var(--txt-accent);}
   .slide.toc-slide em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .stage{position:relative;}
+  .pdf-dl{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--txt-accent);background:var(--panel);border:1px solid var(--card-line);border-radius:99px;padding:8px 16px;text-decoration:none;}
+  .pdf-dl:hover{border-color:var(--txt-accent);}
   .slide.toc-slide .toc-note{margin:16px 0 0;font-size:.9rem;color:var(--muted);}
   .slide.cover .by{margin-top:36px;font-size:.9rem;padding-top:14px;border-top:1px solid rgba(255,255,255,.55);}
   .slide.divider.active{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:62vh;gap:10px;}
@@ -1390,6 +1393,7 @@ function goTo(index){
   const section = buildSlideDOM(SLIDES[current], current);
   section.classList.add('active');
   stage.appendChild(section);
+  if (SLIDES[current].kind === 'toc') stage.insertAdjacentHTML('beforeend', '<a class="pdf-dl" href="Spelvoorstel-4-2-3-1.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span>PDF downloaden</span></a>');
   animate(section);
   counter.textContent = `${current+1} / ${SLIDES.length}`;
   homeBtn.style.visibility = (SLIDES[current].kind==='cover'||SLIDES[current].kind==='toc') ? 'hidden' : 'visible';
