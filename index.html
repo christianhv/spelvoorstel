@@ -260,6 +260,9 @@
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-2)"></path>
     </marker>
+    <marker id="arrowOpp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B565FF"></path>
+    </marker>
     <marker id="arrowS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-2)"></path>
     </marker>
@@ -682,13 +685,15 @@ function exOpp(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" 
 function exBall(x,y,delay=0){ return `<circle class="ball-dot fade" data-delay="${delay}" cx="${x}" cy="${y}" r="8"/>`; }
 function exTxt(x,y,t,delay=0){ return `<text class="fade" data-delay="${delay}" x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="3" paint-order="stroke">${t}</text>`; }
 function exPass(x1,y1,x2,y2,delay){ return `<line class="shape draw pass-line" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:3.5"/>`; }
-function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
+const OPPLINE='#B565FF';
+function mk(col){ return col===OPPLINE ? 'url(#arrowOpp)' : 'url(#arrow)'; }
+function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="${mk(col)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
 function exDribble(x1,y1,x2,y2,delay,col){
   const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,k=Math.max(2,Math.round(L/24));
   let d='';
   for(let i=0;i<=60;i++){const t=i/60*L,env=Math.min(1,t/10)*Math.min(1,(L-t)/20),o=7*env*Math.sin(2*Math.PI*k*t/L);
     d+=(i?' L ':'M ')+(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);}
-  return `<path class="shape draw" data-delay="${delay}" marker-end="url(#arrow)" d="${d}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>`;
+  return `<path class="shape draw" data-delay="${delay}" marker-end="${mk(col)}" d="${d}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>`;
 }
 function exShot(x1,y1,x2,y2,delay,col){
   const c=col||'var(--hl)',dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,bx=x2-ux*16,by=y2-uy*16,o=3.6;
@@ -707,10 +712,10 @@ function exOverlay(){
     // a) opbouw (links)
     + exPass(285,888,244,876,300) + exPass(214,848,232,742,700) + exShot(232,692,128,566,1100)
     // b) 1v1
-    + exDribble(48,540,92,640,1500,'#2b4a7a') + exMove(40,772,92,672,1500)
+    + exDribble(48,540,92,640,1500,OPPLINE) + exMove(40,772,92,672,1500)
     // c) diepe pass, herstel binnendoor, afwerking
-    + exMove(62,526,24,700,2100,false,'#2b4a7a') + exPass(190,636,130,872,2100) + exMove(92,690,160,730,2600,true) + exMove(160,730,150,810,3000,true)
-    + exShot(125,892,200,848,2600,'#2b4a7a');
+    + exMove(62,526,24,700,2100,false,OPPLINE) + exPass(190,636,130,872,2100) + exMove(92,690,160,730,2600,true) + exMove(160,730,150,810,3000,true)
+    + exShot(125,892,200,848,2600,OPPLINE);
 }
 
 
