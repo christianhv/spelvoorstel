@@ -78,7 +78,7 @@
   .pdf-dl:hover{border-color:var(--txt-accent);}
   .slide.toc-slide .toc-note{margin:16px 0 0;font-size:.9rem;color:var(--muted);}
   .slide.cover .by{margin-top:36px;font-size:.9rem;padding-top:14px;border-top:1px solid rgba(255,255,255,.55);}
-  .slide.divider.active{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:62vh;gap:10px;}
+  .slide.divider.active{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:calc(62vh / var(--z,1));gap:10px;}
   .slide.divider h2{font-size:3rem;margin:.2em 0 .3em;}
   .slide.divider .tag{display:none;}
   .slide.divider ul{max-width:560px;align-items:center;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
@@ -216,6 +216,20 @@
 
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important;}
+  }
+  /* telefoon liggend: tekst links, veld rechts */
+  @media (orientation:landscape) and (max-height:520px){
+    .slide.active{flex-direction:row;gap:14px;}
+    .top-band{padding:5px max(3vw,12px) 6px;border-bottom-width:3px;}
+    .top-band h1{font-size:18px;}
+    .top-band .sub{display:none;}
+    .deck{padding:8px 14px 12px;}
+    .panel-text{flex:1 1 50%;min-width:0;}
+    .panel-pitch{flex:1 1 50%;min-width:0;position:sticky;top:8px;padding:8px;}
+    .panel-pitch svg{width:auto;max-width:100%;max-height:calc(100vh - 60px);margin:0 auto;}
+    .dual-pitch{flex-direction:row;}
+    .dual-arrow{transform:none;}
+    .mini svg{max-height:calc(100vh - 120px);width:auto;}
   }
 </style>
 </head>
@@ -1197,7 +1211,13 @@ const stage = document.getElementById('stage');
 const counter = document.getElementById('counter');
 const homeBtn = document.getElementById('homeBtn');
 homeBtn.addEventListener('click', ()=>goTo(SLIDES.findIndex(x=>x.kind==='toc')));
-function fitScreen(){ try { const z = Math.max(1, Math.min(window.innerWidth/1300, window.innerHeight/1000, 1.5)); document.documentElement.style.zoom = z > 1.02 ? z.toFixed(3) : ''; document.documentElement.style.setProperty('--z', z > 1.02 ? z.toFixed(3) : '1'); } catch(e){} }
+function fitScreen(){ try {
+  const z = Math.max(1, Math.min(window.innerWidth/1300, window.innerHeight/1000, 1.5));
+  const b = document.body, w = document.documentElement.clientWidth || window.innerWidth;
+  if (z > 1.02){ b.style.transformOrigin = '0 0'; b.style.transform = 'scale(' + z.toFixed(3) + ')'; b.style.width = (w / z) + 'px'; }
+  else { b.style.transform = ''; b.style.transformOrigin = ''; b.style.width = ''; }
+  document.documentElement.style.setProperty('--z', z > 1.02 ? z.toFixed(3) : '1');
+} catch(e){} }
 window.addEventListener('resize', fitScreen); fitScreen();
 const dotsWrap = document.getElementById('dots');
 let current = 0;
