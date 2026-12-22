@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Basisopstelling voor 11v11: de 4-2-3-1 als vertrekpunt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8F4;
+    --panel:#FFFFFF;
+    --ink:#14201A;
+    --muted:#5D6B62;
+    --soft:#F1F4EF;
+    --card-line:#DDE3DC;
+    --orange:#FF7A1A;
+    --orange-ink:#1A0D02;
+    --head:"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,-apple-system,sans-serif;
+    --accent:#306020;
+    --hl:#F4FFE6;
+    --txt-accent:#306020;
+    --accent-2:#B5342E;
+    --line:rgba(255,255,255,0.55);
+    --pitch-dark:#1B4332;
+    --pitch-light:#20573F;
+    --marker-fill:#F5F1E8;
+    --marker-ink:#12201A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1712; --panel:#16211A; --ink:#E9EFE9; --muted:#9FB0A5; --soft:#1C2A21; --card-line:#2A382F;
+      --accent:#8FCB6A; --txt-accent:#8FCB6A; --hl:#F4FFE6; --accent-2:#E4574D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1712; --panel:#16211A; --ink:#E9EFE9; --muted:#9FB0A5; --soft:#1C2A21; --card-line:#2A382F;
+    --accent:#8FCB6A; --txt-accent:#8FCB6A; --hl:#F4FFE6; --accent-2:#E4574D;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:var(--ink);}
+  body{font-family:'Inter',system-ui,sans-serif;}
+
+  h1,h2,h3{font-family:var(--head);font-stretch:condensed;letter-spacing:-.01em;font-weight:700;}
+  .top-band{background:#306020;color:#fff;padding:12px max(4vw,16px) 14px;border-bottom:4px solid #101010;}
+  .top-inner{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;}
+  .top-band h1{font-size:clamp(24px,3.2vw,32px);line-height:1.05;margin:0;color:#fff;}
+  .top-band .sub{font-size:13px;opacity:.88;margin-top:2px;}
+  .top-band .counter{font-size:13px;opacity:.9;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 14px;font-weight:600;}
+  .tabs{display:flex;gap:4px;max-width:1180px;margin:8px auto 0;overflow-x:auto;}
+  .tabs button{background:none;border:none;color:#fff;padding:8px 14px;border-radius:10px 10px 0 0;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;}
+  .tabs button:hover{background:rgba(255,255,255,.12);}
+  .tabs button.active{background:var(--bg);color:var(--ink);}
+  .tabs button:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;}
+  .deck{max-width:1180px;margin:0 auto;padding:18px 22px 26px;}
+
+  .stage{position:relative;min-height:560px;}
+  .slide{display:none;}
+  .slide.cover.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:62vh;padding:48px clamp(24px,6vw,72px);border-radius:14px;background:#306020;color:#fff;border-bottom:10px solid #101010;gap:6px;}
+  .slide.cover .kicker{background:var(--orange);color:var(--orange-ink);border-radius:99px;padding:4px 14px;opacity:1 !important;}
+  .slide.cover .kicker{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85;}
+  .slide.cover h1{font-family:var(--head);font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:.25em 0 .2em;color:#fff;}
+  .slide.cover .sub{font-size:1.2rem;max-width:560px;line-height:1.45;opacity:.95;}
+  .slide.toc-slide.active{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:60vh;max-width:640px;margin:0 auto;}
+  .slide.toc-slide h2{font-family:var(--head);font-weight:600;font-size:2.2rem;margin:0 0 18px;}
+  .slide.toc-slide ul{list-style:none;margin:0;padding:0;width:100%;}
+  .slide.toc-slide ul{background:var(--panel);border:1px solid var(--card-line);border-radius:14px;padding:6px 18px;}
+  .slide.toc-slide a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid rgba(100,115,100,.35);cursor:pointer;color:var(--ink);font-size:1.15rem;}
+  .slide.toc-slide a:hover{color:var(--txt-accent);border-bottom-color:var(--txt-accent);}
+  .slide.toc-slide em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .slide.toc-slide .toc-note{margin:16px 0 0;font-size:.9rem;color:var(--muted);}
+  .slide.cover .by{margin-top:36px;font-size:.9rem;padding-top:14px;border-top:1px solid rgba(255,255,255,.55);}
+  .slide.divider.active{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:62vh;gap:10px;}
+  .slide.divider h2{font-size:3rem;margin:.2em 0 .3em;}
+  .slide.divider .tag{display:none;}
+  .slide.divider ul{max-width:560px;align-items:center;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .slide.divider li{padding-left:0;border-left:none;font-size:1.1rem;}
+  .slide.active{display:flex;gap:24px;align-items:flex-start;}
+  @media (max-width:860px){
+    .slide.active{flex-direction:column;}
+  }
+
+  .panel-text{flex:0 0 450px;padding:14px 18px 16px;background:var(--panel);border:1px solid var(--card-line);border-radius:14px;}
+  .panel-text h2{font-family:var(--head);font-weight:700;font-size:1.75rem;
+    line-height:1.1;margin:0 0 14px;letter-spacing:-.01em;}
+  .panel-text ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .panel-text li{font-size:.97rem;line-height:1.5;padding-left:16px;
+    border-left:2px solid var(--accent);color:var(--ink);}
+  .panel-text li b{font-weight:600;}
+  .slide .panel-text{padding:22px 26px 26px;}
+  .slide .panel-text ul{gap:22px;}
+  .slide .panel-text li{line-height:1.6;padding-left:18px;}
+  .panel-text .tag{display:inline-block;font-size:.76rem;color:var(--txt-accent);background:var(--soft);
+    border:1px solid var(--card-line);border-radius:99px;padding:3px 11px;font-weight:600;margin-bottom:10px;}
+
+  .panel-pitch{flex:1;display:flex;justify-content:center;align-self:flex-start;background:var(--panel);border:1px solid var(--card-line);border-radius:14px;padding:12px;}
+  .panel-pitch svg{width:100%;max-width:400px;height:auto;display:block;}
+
+  .dual-pitch{display:flex;align-items:center;justify-content:center;gap:16px;
+    animation:fadeInUp .5s ease both;width:100%;}
+  .mini{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto;}
+  .mini svg{width:100%;max-width:210px;height:auto;display:block;}
+  .dual-pitch.triple{gap:28px;}
+  .dual-pitch.triple .mini svg{max-width:176px;}
+  .mini-label{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center;}
+  .new-legend{font-size:.8rem;color:var(--ink);font-weight:600;text-align:center;}
+  .count-badge{font-family:var(--head);font-size:1.05rem;font-weight:700;
+    color:var(--ink);text-align:center;background:var(--panel);border:1.5px solid var(--muted);
+    border-radius:999px;padding:4px 14px;}
+  .dual-arrow{font-size:1.7rem;color:var(--accent);font-weight:700;flex:0 0 auto;}
+  .dual-divider{font-family:var(--head);font-size:1rem;color:var(--muted);
+    font-weight:600;flex:0 0 auto;letter-spacing:.02em;}
+  @media (max-width:860px){
+    .dual-pitch{flex-direction:column;}
+    .dual-arrow{transform:rotate(90deg);}
+  }
+
+  .slide:has(.compare-table) .panel-text{flex:0 0 300px;}
+  .slide:has(.compare-table) .compare-table{font-size:.84rem;}
+  .slide:has(.compare-table) .compare-table th,.slide:has(.compare-table) .compare-table td{padding:8px 10px;}
+  .compare-table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--panel);border:1px solid var(--card-line);border-radius:14px;overflow:hidden;
+    animation:fadeInUp .5s ease both;}
+  .compare-table th,.compare-table td{padding:10px 12px;border-bottom:1px solid var(--card-line);
+    text-align:left;vertical-align:top;}
+  .compare-table thead th{font-family:var(--head);font-weight:700;color:var(--ink);background:var(--soft);}
+  .slide:has(.compare-table.compact) .compare-table{font-size:.74rem;}
+  .slide:has(.compare-table.compact) .compare-table th,.slide:has(.compare-table.compact) .compare-table td{padding:6px 8px;}
+  .compare-table td.crit{color:var(--muted);font-weight:500;white-space:nowrap;}
+  .compare-table tbody tr:last-child td{border-bottom:none;}
+  .compare-table.hl-last tbody tr:last-child td{font-weight:700;color:var(--txt-accent);}
+  .zone-cell{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:8 6;stroke-opacity:.7;}
+  .zone-cell.hot{fill:rgba(244,255,230,.30);stroke:var(--hl);stroke-opacity:1;stroke-dasharray:none;stroke-width:4;}
+  .zone-num{fill:var(--line);font-family:'Inter',sans-serif;font-size:40px;font-weight:600;text-anchor:middle;opacity:.7;}
+  .zone-num.hot{fill:#fff;font-size:70px;font-weight:700;opacity:1;}
+  .zone-own{fill:rgba(181,52,46,.16);stroke:var(--accent-2);stroke-width:3;stroke-dasharray:8 6;}
+  .zone-att{fill:rgba(244,255,230,.20);stroke:var(--hl);stroke-width:3;stroke-dasharray:8 6;}
+  .zone-own-label{fill:#fff;font-family:'Inter',sans-serif;font-size:24px;font-weight:700;text-anchor:middle;}
+  .zone-own-sub{fill:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;text-anchor:middle;}
+  .form-line{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+  .form-line.f3a{stroke-dasharray:12 9;}
+  .form-line.f3b{stroke-dasharray:1 10;stroke-width:6;}
+  .legend-text{fill:#fff;font-family:'Inter',sans-serif;font-size:20px;font-weight:600;text-anchor:start;}
+  .pass-line{stroke:var(--hl);stroke-width:5;fill:none;stroke-linecap:round;}
+  .pass-line.esc{stroke:#fff;stroke-dasharray:10 8;}
+  .compare-table td.crit.wrap{white-space:normal;}
+  .ball-dot{fill:#fff;stroke:var(--marker-ink);stroke-width:3;}
+  .step-hint{margin-top:14px;display:inline-block;font-size:.82rem;color:var(--orange-ink);background:var(--orange);border-radius:99px;padding:6px 14px;font-weight:700;}
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .player-circle{fill:var(--marker-fill);stroke:var(--marker-ink);stroke-width:2;}
+  .player{transform-box:fill-box;transform-origin:center;}
+  .player.dim .player-circle{opacity:.4;}
+  .player.new-arrival .player-circle{
+    fill:var(--orange);stroke:var(--marker-ink);
+    transform-box:fill-box;transform-origin:center;
+    animation:newPulse 1.6s ease-in-out infinite;
+  }
+  .player.new-arrival .player-num{fill:var(--orange-ink);}
+  @keyframes newPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.16);}
+  }
+  .odot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink);margin-right:.4em;vertical-align:-1px;}
+  .lane-zone{fill:rgba(244,255,230,0.14);stroke:var(--hl);stroke-width:1.5;stroke-dasharray:6 5;stroke-opacity:.55;}
+  .lane-label{fill:var(--line);font-family:'Inter',sans-serif;font-size:15px;text-anchor:middle;letter-spacing:.02em;}
+  @keyframes newBlink{
+    0%,49%{opacity:1;}
+    50%,100%{opacity:.18;}
+  }
+  .player-num{fill:var(--marker-ink);font-family:'Inter',sans-serif;font-weight:700;
+    font-size:20px;text-anchor:middle;}
+  .player.dim .player-num{opacity:.4;}
+  .zone-pulse{fill:var(--hl);opacity:.22;transform-box:fill-box;transform-origin:center;
+    animation:pulseZone 2.4s ease-in-out infinite;}
+  @keyframes pulseZone{
+    0%{transform:scale(.8);opacity:.3;}
+    50%{transform:scale(1.25);opacity:.06;}
+    100%{transform:scale(.8);opacity:.3;}
+  }
+
+  .shape.draw{fill:none;stroke:var(--hl);stroke-width:3;stroke-linecap:round;}
+  .press-arrow{stroke:var(--accent-2);stroke-width:3.5;}
+  polygon.shape.fill{fill:rgba(244,255,230,0.16);stroke:var(--hl);stroke-width:2;}
+  .block-zone{fill:rgba(181,52,46,0.12);stroke:var(--accent-2);stroke-width:1.5;stroke-dasharray:6 5;}
+  .trap-zone{fill:rgba(181,52,46,0.18);stroke:none;}
+  .xmark line{stroke:var(--accent-2);stroke-width:3;stroke-linecap:round;}
+  .ghost-circle{fill:none;stroke:var(--accent-2);stroke-width:2;stroke-dasharray:4 4;}
+  .ghost-arrow{stroke:var(--accent-2);stroke-width:2.5;}
+
+  .controls{display:flex;align-items:center;justify-content:center;gap:18px;
+    margin-top:18px;}
+  .controls button{background:var(--panel);border:1px solid var(--card-line);color:var(--ink);
+    border-radius:8px;padding:8px 18px;min-height:40px;font-family:inherit;font-size:.9rem;
+    font-weight:600;cursor:pointer;}
+  .controls #nextBtn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);}
+  .controls button:disabled{opacity:.3;cursor:default;}
+  .controls button:focus-visible,.dot:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .dots{display:flex;gap:8px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);border:none;padding:0;cursor:pointer;}
+  .dot.active{background:var(--orange);width:22px;border-radius:5px;transition:width .25s ease;}
+  .controls .dots .bar{width:min(320px,40vw);height:6px;border-radius:99px;background:var(--card-line);overflow:hidden;}
+  .controls .dots .bar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .25s ease;}
+  .controls .dots .dot{width:8px;height:8px;min-height:0;padding:0;border-radius:50%;background:var(--muted);border:none;opacity:.55;}
+  .controls .dots .dot.active{background:var(--orange);width:22px;border-radius:5px;opacity:1;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-2)"></path>
+    </marker>
+    <marker id="arrowS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-2)"></path>
+    </marker>
+  </defs>
+</svg>
+
+<header class="top-band">
+  <div class="top-inner">
+    <div><h1>Spelvoorstel 4-2-3-1</h1><div class="sub">Basisopstelling 11v11 · onze categorie</div></div>
+    <span class="counter" id="counter">1 / 8</span>
+  </div>
+</header>
+
+<div class="deck">
+
+  <div class="stage" id="stage"></div>
+
+  <div class="controls">
+    <button id="prevBtn" type="button">Vorige</button>
+    <div class="dots" id="dots"></div>
+    <button id="nextBtn" type="button">Volgende</button>
+  </div>
+</div>
+
+<script>
+// ---------- posiciones base (viewBox 0 0 600 950, ataque hacia arriba) ----------
+const P = {
+  gk:  {n:1,  x:300, y:905, l:'POR'},
+  lb:  {n:5,  x:55,  y:790, l:'LI'},
+  cb5: {n:4,  x:230, y:825, l:'CI'},
+  cb4: {n:3,  x:370, y:825, l:'CD'},
+  rb:  {n:2,  x:545, y:790, l:'LD'},
+  p8:  {n:8,  x:230, y:735, l:'MC'},
+  p6:  {n:6,  x:370, y:735, l:'MCD'},
+  lw:  {n:11, x:60,  y:625, l:'EI'},
+  am:  {n:10, x:300, y:625, l:'MCO'},
+  rw:  {n:7,  x:540, y:625, l:'ED'},
+  st:  {n:9,  x:300, y:450, l:'DC'}
+};
+
+// ---------- formaties die de jongens al kennen (nummers = de rol die ze in de 4-2-3-1 krijgen) ----------
+const OLD_2131 = {
+  gk: P.gk,
+  cb5: {n:4, x:200, y:800}, cb4: {n:3, x:400, y:800},
+  p6: {n:6,  x:300, y:700},
+  lw: {n:11, x:110, y:590}, am: {n:10, x:300, y:590}, rw: {n:7, x:490, y:590},
+  st: {n:9,  x:300, y:450}
+};
+const OLD_331 = {
+  gk: P.gk,
+  lb: {n:5,  x:110, y:800}, cb5: {n:4, x:300, y:825}, rb: {n:2, x:490, y:800},
+  lw: {n:11, x:110, y:610}, p8: {n:8, x:300, y:650}, rw: {n:7, x:490, y:610},
+  st: {n:9,  x:300, y:450}
+};
+const OLD_331_B = Object.assign({}, OLD_331);
+delete OLD_331_B.p8;
+OLD_331_B.am = {n:10, x:300, y:650};
+const OLD_322 = {
+  gk: P.gk,
+  lb: {n:5, x:110, y:800}, cb5: {n:4, x:300, y:825}, rb: {n:2, x:490, y:800},
+  p8: {n:8, x:200, y:700}, p6: {n:6, x:400, y:700},
+  am: {n:10, x:210, y:540}, st: {n:9, x:390, y:500}
+};
+
+const PITCH_BG = `
+  <rect x="0" y="0" width="600" height="950" fill="${'var(--pitch-dark)'}"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="${i*100}" y="0" width="100" height="950" fill="${i%2===0?'var(--pitch-dark)':'var(--pitch-light)'}"/>`).join('')}
+  <rect x="14" y="14" width="572" height="922" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <line x1="14" y1="475" x2="586" y2="475" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="300" cy="475" r="72" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="300" cy="475" r="3" fill="var(--line)"/>
+  <rect x="150" y="14" width="300" height="140" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <rect x="215" y="14" width="170" height="58" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <rect x="150" y="796" width="300" height="140" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <rect x="215" y="878" width="170" height="58" fill="none" stroke="var(--line)" stroke-width="3"/>
+`;
+
+function pt(id,dict=P){ const p=dict[id]; return `${p.x},${p.y}`; }
+function poly(ids,delay=0,dict=P){
+  return `<polygon class="shape fill fade" data-delay="${delay}" points="${ids.map(id=>pt(id,dict)).join(' ')}"/>`;
+}
+function seg(a,b,delay=0,cls='shape draw',dict=P){
+  const A=dict[a],B=dict[b];
+  return `<line class="${cls}" data-delay="${delay}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;
+}
+function segXY(x1,y1,x2,y2,delay=0,cls='shape draw'){
+  return `<line class="${cls}" data-delay="${delay}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}
+function arrowFrom(id,x2,y2,delay=0,dict=P){
+  const A=dict[id];
+  const ddx=x2-A.x, ddy=y2-A.y, LL=Math.hypot(ddx,ddy)||1, rr=LL>=36?Math.min(27,LL-14):0;
+  const sx=A.x+ddx/LL*rr, sy=A.y+ddy/LL*rr;
+  return `<line class="shape draw press-arrow" data-delay="${delay}" marker-end="url(#arrow)"
+          x1="${sx}" y1="${sy}" x2="${x2}" y2="${y2}"/>`;
+}
+function arrowCurve(id,cx,cy,x2,y2,delay=0,dict=P){
+  const A=dict[id];
+  const ddx=cx-A.x, ddy=cy-A.y, LL=Math.hypot(ddx,ddy)||1, rr=LL>=36?Math.min(27,LL-14):0;
+  const sx=A.x+ddx/LL*rr, sy=A.y+ddy/LL*rr;
+  return `<path class="shape draw press-arrow" data-delay="${delay}" marker-end="url(#arrow)"
+          d="M ${sx} ${sy} Q ${cx} ${cy} ${x2} ${y2}"/>`;
+}
+function ghostCircle(x,y,delay=0){
+  return `<circle class="ghost-circle fade" data-delay="${delay}" cx="${x}" cy="${y}" r="24"/>`;
+}
+function xmark(x,y,delay=0){
+  const s=11;
+  return `<g class="xmark fade" data-delay="${delay}">
+    <line x1="${x-s}" y1="${y-s}" x2="${x+s}" y2="${y+s}"/>
+    <line x1="${x-s}" y1="${y+s}" x2="${x+s}" y2="${y-s}"/>
+  </g>`;
+}
+
+// Elemento que aparece con un click (paso n)
+function stepPoly(ids, step, dict){
+  return `<polygon class="shape fill stepel" data-step="${step}" style="opacity:0"
+    points="${ids.map(id=>pt(id,dict)).join(' ')}"/>`;
+}
+
+function zArrow(x1,y1,x2,y2,delay){
+  return `<line class="shape draw press-arrow" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}
+// Zone 14 van de tegenstander = de ruimte vlak voor ons eigen grote vak (rij 2, middenkolom)
+function zone14Own(delay=0){
+  return `<g class="fade" data-delay="${delay}">
+    <rect class="zone-own" x="204.7" y="628.7" width="190.7" height="153.7"/>
+    <text class="zone-own-label" x="300" y="698">zone 14</text>
+    <text class="zone-own-sub" x="300" y="716">tegenstander</text>
+  </g>`;
+}
+// Zone 14 voor ons: vlak voor het grote vak van de tegenstander
+function zone14Att(delay=0){
+  return `<g class="fade" data-delay="${delay}">
+    <rect class="zone-att" x="204.7" y="167.7" width="190.7" height="153.7"/>
+    <text class="zone-own-label" x="300" y="196">zone 14</text>
+  </g>`;
+}
+function zone14Rect(delay=0){
+  return `<rect class="zone-own fade" data-delay="${delay}" x="204.7" y="628.7" width="190.7" height="153.7"/>`;
+}
+// 4-3-3 duidelijk maken: lijn van 4, middenveld van 3, voorin 3 + legende
+function formLines(step, dict){
+  const pl = (ids,cls)=>`<polyline class="form-line ${cls}" points="${ids.map(id=>pt(id,dict)).join(' ')}"/>`;
+  const leg = (y,cls,txt)=>`<line class="form-line ${cls}" x1="40" y1="${y}" x2="95" y2="${y}"/><text class="legend-text" x="108" y="${y+7}">${txt}</text>`;
+  return `<g class="stepel" data-step="${step}" style="opacity:0">
+    ${pl(['lb','cb5','cb4','rb'],'f4')}
+    ${pl(['p8','p6','am'],'f3a')}
+    ${pl(['lw','st','rw'],'f3b')}
+    ${leg(560,'f4','lijn van 4 (5-4-3-2)')}
+    ${leg(600,'f3a','middenveld van 3 (8-6-10)')}
+    ${leg(640,'f3b','voorin 3 (11-9-7)')}
+  </g>`;
+}
+function passArrow(a,b,dict,step,cls=''){
+  const A=dict[a],B=dict[b];
+  const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+  return `<line class="pass-line ${cls} stepel" data-step="${step}" style="opacity:0" marker-end="url(#arrow)"
+    x1="${A.x+ux*26}" y1="${A.y+uy*26}" x2="${B.x-ux*30}" y2="${B.y-uy*30}"/>`;
+}
+// Rejilla de 18 zonas (6 filas x 3 columnas), numeradas desde la propia portería; zona 14 resaltada
+function zoneGrid(){
+  const x0=14, w=572/3, y0=14, h=922/6;
+  let g='';
+  for (let r=1;r<=6;r++){
+    for (let c=1;c<=3;c++){
+      const n=(r-1)*3+c;
+      const x=x0+(c-1)*w, y=936-r*h;
+      const hot = n===14;
+      g += `<rect class="zone-cell${hot?' hot':''}" x="${x}" y="${y}" width="${w}" height="${h}" ${hot?'':''}/>`
+        + `<text class="zone-num${hot?' hot':''}" x="${x+w/2}" y="${y+h/2+(hot?18:12)}">${n}</text>`;
+    }
+  }
+  return g;
+}
+
+// Zonas de los half-spaces (canales 2 y 4 de los 5 en que se divide el ancho del campo)
+function lanes(delay=0, y1=270, y2=600){
+  return `<g class="fade" data-delay="${delay}">
+    <rect class="lane-zone" x="100" y="${y1}" width="115" height="${y2-y1}"/>
+    <rect class="lane-zone" x="385" y="${y1}" width="115" height="${y2-y1}"/>
+    <text class="lane-label" x="157" y="${y1+22}">halve ruimte</text>
+    <text class="lane-label" x="443" y="${y1+22}">halve ruimte</text>
+  </g>`;
+}
+
+// Movimiento de una fase a otra: círculo punteado en el origen + flecha corta hasta el destino
+const MOVE_MIN = 70;
+function movedIds(from, to, ids){
+  return ids.filter(id => Math.hypot(to[id].x-from[id].x, to[id].y-from[id].y) >= MOVE_MIN);
+}
+function moveOverlay(from, to, ids, delay=0){
+  return movedIds(from, to, ids).map(id=>{
+    const a=from[id], b=to[id];
+    const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), ux=dx/d, uy=dy/d;
+    return ghostCircle(a.x,a.y,delay)
+      + `<line class="shape draw press-arrow" data-delay="${delay+100}" marker-end="url(#arrowS)"
+          x1="${a.x+ux*26}" y1="${a.y+uy*26}" x2="${b.x-ux*28}" y2="${b.y-uy*28}"/>`;
+  }).join('');
+}
+
+function playersSVG(opts={}, dict=P){
+  const dim = opts.dim || [];
+  const newIds = opts.newIds || [];
+  let s = '';
+  let idx = 0;
+  for (const id in dict){
+    const p = dict[id];
+    const isNew = newIds.includes(id);
+    const pulse = opts.pulse
+      ? `<circle cx="${p.x}" cy="${p.y}" r="34" class="zone-pulse" style="animation-delay:${(idx%6)*280}ms"/>`
+      : '';
+    // si el jugador viene de otra posición (fase anterior), la animación lo desplaza de ahí hasta su sitio
+    const f = opts.from && opts.from[id];
+    const mdx = f ? f.x - p.x : 0, mdy = f ? f.y - p.y : 0;
+    const moving = f && Math.hypot(mdx, mdy) >= 20;
+    const moveAttrs = moving ? ` data-dx="${mdx}" data-dy="${mdy}" data-mdelay="${opts.moveDelay||1000}"` : '';
+    const smAttrs = opts.stepMoves ? ` data-moves='${JSON.stringify(opts.stepMoves.map(d=>[d[id].x-p.x, d[id].y-p.y]))}'` : '';
+    const ndAttr = isNew && opts.newDelay ? ` data-ndelay="${opts.newDelay}"` : '';
+    s += `<g class="player ${dim.includes(id)?'dim':''} ${isNew?'new-arrival':''}"${moveAttrs}${smAttrs}${ndAttr}>
+      ${pulse}
+      <circle cx="${p.x}" cy="${p.y}" r="24" class="player-circle"/>
+      <text x="${p.x}" y="${p.y+7}" class="player-num">${p.n}</text>
+    </g>`;
+    idx++;
+  }
+  if (opts.ghosts){
+    opts.ghosts.forEach(g=>{
+      const A = dict[g.id];
+      s += `<g class="ghost">
+        <line class="ghost-arrow draw" data-delay="${g.delay||600}" marker-end="url(#arrow)"
+          x1="${A.x}" y1="${A.y}" x2="${g.x}" y2="${g.y}"/>
+        <circle cx="${g.x}" cy="${g.y}" r="24" class="ghost-circle fade" data-delay="${(g.delay||600)+200}"/>
+      </g>`;
+    });
+  }
+  return s;
+}
+
+// ---------- Fut8 (8v8): dos formaciones típicas de origen ----------
+const P8_213 = {
+  gk:  {n:1,  x:300, y:900},
+  rb:  {n:3,  x:400, y:760},
+  lb:  {n:4,  x:200, y:760},
+  piv: {n:6,  x:300, y:630},
+  mr:  {n:7,  x:460, y:450},
+  mc:  {n:10, x:300, y:490},
+  ml:  {n:11, x:140, y:450},
+  st:  {n:9,  x:300, y:260}
+};
+
+const P8_322 = {
+  gk:  {n:1,  x:300, y:900},
+  rb:  {n:2,  x:440, y:770},
+  cb:  {n:4,  x:300, y:780},
+  lb:  {n:5,  x:160, y:770},
+  p8:  {n:8,  x:200, y:590},
+  p6:  {n:6,  x:400, y:590},
+  am:  {n:10, x:210, y:350},
+  st:  {n:9,  x:390, y:300}
+};
+
+const P8_331 = {
+  gk:  {n:1,  x:300, y:900},
+  rb:  {n:2,  x:440, y:770},
+  cb:  {n:4,  x:300, y:780},
+  lb:  {n:5,  x:160, y:770},
+  mr:  {n:7,  x:440, y:540},
+  mc:  {n:10, x:300, y:540},
+  ml:  {n:11, x:160, y:540},
+  st:  {n:9,  x:300, y:280}
+};
+
+// ---------- 4-2-3-1 en cada fase (mismos ids que P, para poder animar el paso de una fase a otra) ----------
+// Salida: el 7 y el 11 entran a los half-spaces (canales de x≈129-243 y x≈357-471)
+const P_BUILD = Object.assign({}, P, {
+  lb: {n:5,  x:55,  y:755},
+  rb: {n:2,  x:545, y:755},
+  lw: {n:11, x:158, y:595},
+  rw: {n:7,  x:442, y:595}
+});
+// Aanval: 4 en 3 op de middenlijn, 5 en 2 in de halve ruimtes, de 6 op de middencirkel,
+// de 8 op zone 14 maar een stap lager dan de 10
+const P_ATTACK = {
+  gk:  {n:1,  x:300, y:740},
+  lb:  {n:5,  x:140, y:360},
+  cb5: {n:4,  x:125, y:475},
+  cb4: {n:3,  x:300, y:475},
+  rb:  {n:2,  x:470, y:475},
+  p6:  {n:6,  x:312, y:345},
+  p8:  {n:8,  x:238, y:265},
+  am:  {n:10, x:390, y:255},
+  lw:  {n:11, x:55,  y:240},
+  rw:  {n:7,  x:540, y:300},
+  st:  {n:9,  x:300, y:130}
+};
+// Aanval, start: de bal is centraal bij de 8; 5 en 2 geven breedte, 7 en 11 staan in de halve ruimtes
+const P_ATT_C = {
+  gk:  {n:1,  x:300, y:740},
+  lb:  {n:5,  x:55,  y:430},
+  cb5: {n:4,  x:230, y:475},
+  cb4: {n:3,  x:370, y:475},
+  rb:  {n:2,  x:545, y:430},
+  p6:  {n:6,  x:300, y:360},
+  p8:  {n:8,  x:235, y:295},
+  am:  {n:10, x:365, y:265},
+  lw:  {n:11, x:158, y:235},
+  rw:  {n:7,  x:442, y:235},
+  st:  {n:9,  x:300, y:130}
+};
+// Middenblok (4-2-3-1): compact blok, de keeper blijft binnen zijn zestien, de 9 wacht tussen het grote vak en middencirkel
+const P_MID = {
+  gk:  {n:1,  x:300, y:805},
+  lb:  {n:5,  x:60,  y:676},
+  cb5: {n:4,  x:230, y:671},
+  cb4: {n:3,  x:370, y:671},
+  rb:  {n:2,  x:540, y:676},
+  p8:  {n:8,  x:230, y:576},
+  p6:  {n:6,  x:370, y:576},
+  lw:  {n:11, x:60,  y:491},
+  am:  {n:10, x:300, y:481},
+  rw:  {n:7,  x:540, y:491},
+  st:  {n:9,  x:300, y:372}
+};
+// Bal door de middenlijn: het blok zakt samen terug naar een compacte 4-4-2, niet opgesloten in de eigen zestien
+const P_LOSS = {
+  gk:  {n:1,  x:300, y:850},
+  lb:  {n:5,  x:60,  y:730},
+  cb5: {n:4,  x:230, y:730},
+  cb4: {n:3,  x:370, y:730},
+  rb:  {n:2,  x:540, y:730},
+  lw:  {n:11, x:80,  y:640},
+  p8:  {n:8,  x:230, y:640},
+  p6:  {n:6,  x:370, y:640},
+  rw:  {n:7,  x:520, y:640},
+  am:  {n:10, x:240, y:550},
+  st:  {n:9,  x:360, y:550}
+};
+// Balverlies in de tegenstanders helft: de 8 (dichtstbij) zet druk, de 10 rent terug naar de plek van de 8, de 6 blijft
+const P_TRANS = Object.assign({}, P_MID, { p8: {n:8, x:190, y:310}, am: {n:10, x:230, y:576} });
+
+// Balverlies op de linkerflank in de helft van de tegenstander: ketting, elke speler dekt de rug van de speler vóór hem
+const P_PRESS = {
+  gk:  {n:1,  x:300, y:760},
+  lb:  {n:5,  x:65,  y:390},
+  cb5: {n:4,  x:150, y:535},
+  cb4: {n:3,  x:310, y:535},
+  rb:  {n:2,  x:460, y:520},
+  p6:  {n:6,  x:150, y:375},
+  p8:  {n:8,  x:195, y:300},
+  am:  {n:10, x:285, y:390},
+  lw:  {n:11, x:75,  y:275},
+  rw:  {n:7,  x:430, y:340},
+  st:  {n:9,  x:330, y:320}
+};
+
+// Balverlies, stap 3: de achterlijn en de rest zakken compact terug (bijna een 4-2-3-1), de 5, de 11 en de 8 blijven druk zetten, de 9 rondt bij de bal
+const P_PRESS3 = Object.assign({}, P_PRESS, {
+  gk:  {n:1,  x:300, y:740},
+  lb:  {n:5,  x:70,  y:400},
+  cb5: {n:4,  x:170, y:570},
+  cb4: {n:3,  x:300, y:590},
+  rb:  {n:2,  x:430, y:575},
+  p6:  {n:6,  x:180, y:410},
+  am:  {n:10, x:295, y:430},
+  rw:  {n:7,  x:420, y:440}
+});
+
+// Balverlies in fasen: 1 druk op de bal, 2 de 6 dekt de rug van de 8 en sluit de passlijn, de 10 zakt naar het centrum, naast de 6, de 5 dekt de 11; 3 de achterlijn zakt iets en schuift mee
+const P_PRESS1 = Object.assign({}, P_ATTACK, { lw: P_PRESS.lw, p8: P_PRESS.p8 });
+const P_PRESS2 = Object.assign({}, P_PRESS1, { am: P_PRESS.am, lb: P_PRESS.lb, p6: P_PRESS.p6 });
+
+// Dekking A (we verdedigen al in een 4-4-2, bal hoog op onze linkerflank): de 11 zet druk, de 5 dekt langs de lijn, de 8 sluit de passlijn; geen kanteling
+const P_COVER = Object.assign({}, P_LOSS, {
+  gk:  {n:1,  x:300, y:850},
+  lb:  {n:5,  x:60,  y:690},
+  cb5: {n:4,  x:164, y:735},
+  cb4: {n:3,  x:297, y:735},
+  rb:  {n:2,  x:406, y:735},
+  p8:  {n:8,  x:170, y:625},
+  p6:  {n:6,  x:273, y:651},
+  rw:  {n:7,  x:406, y:651},
+  lw:  {n:11, x:75,  y:600}
+});
+// Dekking B (bal bij de hoek): het blok zakt terug naar onze zestien, de 5 zet druk, de 11 zakt mee
+const P_COVER2 = {
+  gk:  {n:1,  x:280, y:900},
+  lb:  {n:5,  x:101, y:816},
+  cb5: {n:4,  x:209, y:836},
+  cb4: {n:3,  x:295, y:836},
+  rb:  {n:2,  x:393, y:836},
+  p8:  {n:8,  x:168, y:740},
+  p6:  {n:6,  x:272, y:751},
+  lw:  {n:11, x:65,  y:725},
+  am:  {n:10, x:214, y:665},
+  rw:  {n:7,  x:390, y:751},
+  st:  {n:9,  x:280, y:628}
+};
+
+// ---------- contenido de cada diapositiva ----------
+
+// ---------- Oefenvorm 1: opstelling en overlay ----------
+const P_EX = {
+  gk:  {n:1, x:302, y:905},
+  cb5: {n:4, x:222, y:872},
+  cb4: {n:3, x:382, y:872},
+  p8:  {n:8, x:240, y:715},
+  p6:  {n:6, x:360, y:715},
+  lb:  {n:5, x:40,  y:795},
+  rb:  {n:2, x:560, y:795}
+};
+function exGoal(x,y,w,h,rot=0){
+  return `<g class="fade" data-delay="0" transform="rotate(${rot} ${x} ${y})"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/></g>`;
+}
+function exCone(x,y){ return `<polygon class="fade" data-delay="0" points="${x},${y-9} ${x+8},${y+7} ${x-8},${y+7}" fill="var(--accent-2)"/>`; }
+function exOpp(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" cx="${x}" cy="${y}" r="19" fill="#2b4a7a" stroke="#fff" stroke-width="2"/>`; }
+function exBall(x,y,delay=0){ return `<circle class="ball-dot fade" data-delay="${delay}" cx="${x}" cy="${y}" r="8"/>`; }
+function exTxt(x,y,t,delay=0){ return `<text class="fade" data-delay="${delay}" x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="22" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="3" paint-order="stroke">${t}</text>`; }
+function exPass(x1,y1,x2,y2,delay){ return `<line class="shape draw pass-line" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-width:3.5"/>`; }
+function exMove(x1,y1,x2,y2,delay,dash,col){ return `<line class="fade" data-delay="${delay}" marker-end="url(#arrow)" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 7"/>`; }
+function exDribble(x1,y1,x2,y2,delay,col){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,k=Math.max(2,Math.round(L/24));
+  let d='';
+  for(let i=0;i<=60;i++){const t=i/60*L,env=Math.min(1,t/10)*Math.min(1,(L-t)/20),o=7*env*Math.sin(2*Math.PI*k*t/L);
+    d+=(i?' L ':'M ')+(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);}
+  return `<path class="shape draw" data-delay="${delay}" marker-end="url(#arrow)" d="${d}" style="fill:none;stroke:${col||'var(--accent-2)'};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>`;
+}
+function exShot(x1,y1,x2,y2,delay,col){
+  const c=col||'var(--hl)',dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,bx=x2-ux*16,by=y2-uy*16,o=3.6;
+  const ln=s=>`<line class="shape draw" data-delay="${delay}" x1="${x1+nx*s*o}" y1="${y1+ny*s*o}" x2="${bx+nx*s*o}" y2="${by+ny*s*o}" style="fill:none;stroke:${c};stroke-width:2.6;stroke-linecap:butt"/>`;
+  return ln(1)+ln(-1)+`<polygon class="fade" data-delay="${delay+500}" points="${x2},${y2} ${bx+nx*10},${by+ny*10} ${bx-nx*10},${by-ny*10}" fill="${c}"/>`;
+}
+function exOverlay(){
+  return exGoal(104,552,58,22) + exGoal(496,552,58,22)
+    + exGoal(95,738,58,22) + exGoal(505,738,58,22)
+    + exGoal(250,822,70,20,45) + exGoal(350,822,70,20,-45)
+    + exCone(160,738) + exCone(195,738)
+    + exOpp(40,512) + exOpp(62,526) + exOpp(520,512) + exOpp(545,526)
+    + exOpp(200,618) + exOpp(400,618)
+    + exBall(300,630)
+    + exTxt(300,770,'a) opbouw',200) + exTxt(80,466,'b) 1v1',200) + exTxt(122,532,'11',200) + exTxt(476,532,'7',200) + exTxt(300,585,'c) diepe pass',200)
+    // a) opbouw (links)
+    + exPass(285,888,244,876,300) + exPass(214,848,232,742,700) + exShot(232,692,128,566,1100)
+    // b) 1v1
+    + exDribble(48,540,92,640,1500,'#2b4a7a') + exMove(40,772,92,672,1500)
+    // c) diepe pass, herstel binnendoor, afwerking
+    + exMove(62,526,24,700,2100,false,'#2b4a7a') + exPass(190,636,130,872,2100) + exMove(92,690,160,730,2600,true) + exMove(160,730,150,810,3000,true)
+    + exShot(125,892,200,848,2600,'#2b4a7a');
+}
+
+
+// ---------- Spelvorm: 2v2 met joker ----------
+function exMe(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" cx="${x}" cy="${y}" r="20" fill="var(--accent-2)" stroke="#fff" stroke-width="2"/>`; }
+function exJoker(x,y,delay=0){ return `<circle class="fade" data-delay="${delay}" cx="${x}" cy="${y}" r="20" fill="#f2c230" stroke="#fff" stroke-width="2"/><text class="fade" data-delay="${delay}" x="${x}" y="${y+7}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#222">J</text>`; }
+function jokerField(tx,ty){
+  // één klein veld (300 x 390 in tekencoördinaten), verkleind tot 70 % en verplaatst
+  return `<g transform="translate(${tx},${ty}) scale(0.7) translate(-150,-320)">`
+    + `<rect class="fade" data-delay="0" x="150" y="320" width="300" height="390" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>`
+    + exGoal(215,320,56,18) + exGoal(385,320,56,18) + exGoal(215,710,56,18) + exGoal(385,710,56,18)
+    + exMe(235,600) + exMe(365,540)
+    + exOpp(200,455) + exOpp(385,470)
+    + exJoker(300,342) + exJoker(300,688)
+    + exBall(235,574)
+    + exPass(244,580,300,366,500) + exMove(365,516,375,404,1200,true) + exPass(318,350,368,392,1900) + exShot(378,382,386,334,2600)
+    + `</g>`;
+}
+function jokerOverlay(){
+  return jokerField(50,115) + jokerField(340,115)
+    + exTxt(155,425,'2+J v 2+J',200) + exTxt(445,425,'2+J v 2+J',200);
+}
+
+const SLIDES = [
+  {
+    kind: 'cover',
+    tag: '11v11',
+    title: 'Basisopstelling 4-2-3-1',
+    sub: 'Een spelvoorstel',
+    by: 'Christian',
+    bullets: []
+  },
+  {
+    kind: 'toc',
+    title: 'Inhoud',
+    toc: [['Vertrekpunt',3,6],['Opbouw en aanval',7,9],['Verdedigen',10,14],['Rollen en besluit',15,16],['Bijlagen',17,31]],
+    tocNote: 'Weinig tijd? Lees de slides met "kern" boven de titel. De rest is verdieping.',
+    bullets: []
+  },
+  {
+    tag: 'Vertrekpunt · kern',
+    title: 'Een basis voor 11v11: de 4-2-3-1',
+    roomy: true,
+    bullets: [
+      '<b>Hoofdreden: zone 14 beschermen.</b> Met twee middenvelders staat niet één jongen alleen. Posities en driehoeken geven overtal, ook bij evenveel spelers, zoals in het 8v8.',
+      '<b>Een weloverwogen stap:</b> uit ervaring met een <span style="white-space:nowrap">2-1-3-1</span> voelde de <span style="white-space:nowrap">4-2-3-1</span> natuurlijk aan. Voor jongens uit een <span style="white-space:nowrap">3-3-1</span> of <span style="white-space:nowrap">3-2-2</span> zie de bijlage.',
+      'De 4-2-3-1 is een basis die de jongens helpt het spel en de ruimtes beter te begrijpen. Rollen zijn richtlijnen; evaluatie en input van de jongens zijn nodig.',
+      '<b>Eerst één kaart en een paar regels:</b> de jongens leren eerst de kaart van de 4-2-3-1. Aanvallen: de 7 en de 11 blijven breed; gaan zij naar binnen, dan geven de 2 en de 5 de breedte. Verdedigen: we staan samen als één blok. Vormen en overgangen komen later, als de jongens de regels begrijpen. De rest van dit voorstel is naslag, voor als zij er tijdens een wedstrijd naar vragen.'
+    ],
+    dict: P
+  },
+  {
+    tag: 'Vertrekpunt · kern',
+    title: 'Zone 14: de heilige zone',
+    bullets: [
+      'Het veld in 18 zones (6 × 3). Zone 14 ligt centraal, net buiten het grote vak: aanvallend vóór het doel van de tegenstander, verdedigend vóór ons eigen grote vak.',
+      'Onderzoek bij profploegen: op vier WK\'s (2002-2014) kwamen de meeste goals uit dieptepassen vanuit zone 14+ (Smith en Lyons, 2017). In de Engelse Championship zat zone 14 in 45,1% van de aanvallen (Rees e.a., 2010). Bronnen: bijlage.',
+      'Uit ervaring is het spel ook in het amateurvoetbal centraal en komen dieptepassen vaak uit die zone. Daarom twee middenvelders, de 6 en de 8, voor onze verdediging.'
+    ],
+    dict: { cb5:P.cb5, cb4:P.cb4, p8:P.p8, p6:P.p6 },
+    overlay: () => zoneGrid()
+      + zArrow(300,290,300,100,900)
+      + zArrow(250,290,190,110,1100)
+      + zArrow(350,290,410,110,1100)
+      + `<rect class="zone-own fade" data-delay="1500" x="204.7" y="628.7" width="190.7" height="153.7"/>`
+  },
+  {
+    kind: 'table',
+    tag: 'Vertrekpunt · verdieping',
+    title: 'Wat doet Voetbal Vlaanderen, en welke aanpassing is denkbaar?',
+    bullets: [
+      'Het Formafoot-materiaal van Voetbal Vlaanderen voor 11v11 werkt met een 1-4-3-3.',
+      'Het idee is om de principes over te nemen en de startpositie tijdelijk aan te passen, voor een proefperiode met jongens die nieuw zijn op een groot veld.'
+    ],
+    table: {
+      headers: ['', 'Voetbal Vlaanderen (Formafoot 11v11)', 'Voorstel'],
+      rows: [
+        ['Startvorm', '1-4-3-3 (in de oefenstof)', '4-2-3-1 als basis; in de aanval kan het er als een 4-3-3 uitzien'],
+        ['Verdedigen', '"verdedigen in dezelfde veldbezetting als je aanvalt"', 'Middenblok; komt de bal door de middenlijn, samen terug naar een compacte 4-4-2'],
+        ['Opbouw', '"Centraal is eerste optie"; keeper als extra veldspeler', 'Overnemen: centraal eerste optie. Met de 6 en de 8 naast elkaar vormen we tot 4 driehoeken in het centrum, met de flank altijd als uitweg.'],
+        ['Balverlies', 'Tegendruk (direct na balverlies)', 'Overnemen: de dichtstbijzijnde speler zet meteen druk om de tegenaanval te vermijden, als de ploeg er de krachten voor heeft'],
+        ['Training', '"Wedstrijdvormen als het kan, tussenvormen als het moet"', 'Overnemen']
+      ]
+    }
+  },
+  {
+    tag: 'Vertrekpunt · kern',
+    title: 'Waarom de 4-2-3-1: een vierkant dat het midden dekt',
+    bullets: [
+      'De 4-2-3-1 is ons startpunt en onze mentale kaart: de startposities met de bal.',
+      '<b>Vierkant in het midden:</b> de 3, de 4, de 6 en de 8 (met de 10 erboven) geven overtal en driehoeken. We trekken het midden aan om de flanken vrij te maken.',
+      '<b>Zonder bal:</b> een compacte 4-4-2 (de 10 naast de 9, de 11 en de 7 naast de 6 en de 8), als proefperiode: de tegenstanders zijn ouder, dus zo compact mogelijk.',
+    ],
+    dict: P,
+    overlay: () => poly(['cb5','cb4','p6','p8'],0)
+      + poly(['p8','p6','am'],700)
+      + seg('lw','am',1400) + seg('am','rw',1400)
+  },
+  {
+    tag: 'Opbouw en aanval · kern',
+    title: 'Opbouw: vierkant achteraan, veel driehoeken',
+    bullets: [
+      'Centraal blijft de eerste optie. Het vierkant 3-4-6-8 geeft tot 4 driehoeken, met de keeper als extra: altijd een korte optie en overtal rond de bal.',
+      'Is het centrum druk of is er geen passlijn? Dan spelen we naar de flank. Het midden blijft de eerste keuze.',
+      '<b>Waarom de 7 en de 11 in de halve ruimtes?</b> Zo houden we een speler in elke verticale baan en, vooral, hebben de 5 en de 2 de hele flank vrij om te lopen en de bal aan te nemen. De 9 fixeert de centrale verdedigers.',
+      'De 5 en de 2 gaan alleen mee omhoog als de bal aan hun kant is en ze samenspelen met de 11 of de 7. Dan dekt de centrale verdediger aan hun kant de zone die ze achterlaten.'
+    ],
+    dict: P_BUILD,
+    players: { from: P, moveDelay: 1500 },
+    overlay: () => lanes(0)
+      + poly(['gk','cb5','cb4'],300,P_BUILD)
+      + poly(['cb5','cb4','p6','p8'],700,P_BUILD)
+      + seg('cb5','p6',1100,'shape draw',P_BUILD) + seg('cb4','p8',1100,'shape draw',P_BUILD)
+      + seg('lb','cb5',1500,'shape draw',P_BUILD) + seg('lb','p8',1500,'shape draw',P_BUILD)
+      + seg('rb','cb4',1500,'shape draw',P_BUILD) + seg('rb','p6',1500,'shape draw',P_BUILD)
+      + poly(['p8','p6','am'],1900,P_BUILD)
+      + moveOverlay(P, P_BUILD, ['lw','rw'], 1400)
+  },
+  {
+    tag: 'Opbouw en aanval · kern',
+    title: 'Opbouw onder druk: eerst centraal, anders de veilige uitweg',
+    steps: 2,
+    bullets: [
+      '<b>Klik 1:</b> eerst centraal, zonder angst: 1 naar 4, 4 naar 6, 6 naar 10. Durf het midden te zoeken als er een passlijn is en de 6 of de 8 vrij staat. De keeper is een extra veldspeler en de 3, de 4 en de 6 bieden een optie.',
+      '<b>Klik 2:</b> geen schone passlijn door het midden? Forceer het niet: via de keeper en de 3 naar de 2 en de 7. Het sleutelwoord van de centrale verdediger: "Buiten!"',
+      'Een lange bal is een noodoplossing, naar de flank, als we geen lucht krijgen. Een balverlies achteraan hoort bij het leren. Meteen tegendruk, ook in onze eigen helft, maar compact blijven (en als de ploeg moe is: terugzakken).'
+    ],
+    dict: P_BUILD,
+    overlay: () => zone14Own(0)
+      + passArrow('gk','cb5',P_BUILD,1)
+      + passArrow('cb5','p6',P_BUILD,1)
+      + passArrow('p6','am',P_BUILD,1)
+      + passArrow('gk','cb4',P_BUILD,2,'esc')
+      + passArrow('cb4','rb',P_BUILD,2,'esc')
+      + passArrow('rb','rw',P_BUILD,2,'esc')
+  },
+  {
+    tag: 'Stap 2 · Aanval · kern',
+    title: 'Aanval: de 8 speelt naar de 11, de ploeg schuift mee',
+    steps: 1,
+    bullets: [
+      '<b>Start:</b> de 5 en de 2 geven breedte, de 7 en de 11 staan in de halve ruimtes. De 8 heeft de bal.',
+      '<b>Voorbeeld:</b> de pass naar de flank is het signaal. De 11 opent het veld, de 5 stapt naar binnen. De 4 dekt zijn rug; de 6 en de 10 bieden zich aan.',
+      '<b>Binnen- of buitenom mag allebei en wordt gestimuleerd:</b> de 11 met de 5, en de 7 met de 2.',
+      '<b>Gaat de bal naar de andere kant,</b> dan doen de 7 en de 2 hetzelfde en houdt de 11 de breedte.'
+    ],
+    dict: P_ATT_C,
+    players: { from: P_BUILD, moveDelay: 600, stepMoves: [P_ATTACK] },
+    overlay: () => lanes(0,200,470)
+      + zone14Att(1800)
+      + `<g class="fade" data-delay="900"><g data-moves='[[-113,-60]]'><circle cx="205" cy="332" r="27" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="5 4"/><circle class="ball-dot" cx="205" cy="332" r="15"/></g></g>`
+      + `<g data-hide-step="1">` + arrowFrom('p8',182,250,1700,P_ATT_C) + `</g>`
+      + `<g class="stepel" data-step="1" style="opacity:0">` + moveOverlay(P_ATT_C, P_ATTACK, ['lb','cb5','cb4','rb','lw','rw'], 0) + `</g>`
+  },
+
+
+
+  {
+    tag: 'Omschakeling · kern',
+    title: 'Omschakeling B+ → B−: druk op de bal, de rest dekt de rug en de passlijnen',
+    steps: 3,
+    bullets: [
+      'Bij balverlies beslist de speler die het dichtst bij de bal staat: druk zetten of niet. Zet hij druk, dan dekt de rest zijn rug. Geen druk mogelijk? Dan zakt iedereen samen terug. In het begin gaat dit nog niet vlekkeloos, en dat is normaal.',
+      '<b>Klik 1:</b> de 11 en de 8 zetten druk. <b>Klik 2:</b> de 6 dekt de rug van de 8 en sluit de passlijn; de 5 dekt de rug van de 11. <b>Klik 3:</b> de rest zakt compact terug en dekt de rug: zo ontstaat weer een 4-2-3-1.',
+      'Lukt de balwinst niet snel: compact terug (de 4-4-2 komt pas in stap 2). Druk is vertragen, niet insteken. Zo staan er 8 spelers achter de bal in plaats van 4 (zie bijlage).'
+    ],
+    dict: P_ATTACK,
+    players: { stepMoves: [P_PRESS1, P_PRESS2, P_PRESS3] },
+    overlay: () => `<g class="fade" data-delay="200"><circle cx="110" cy="245" r="27" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="5 4"/><circle class="ball-dot" cx="110" cy="245" r="15"/></g>`
+      + `<g class="stepel" data-step="1" style="opacity:0">` + arrowFrom('lw',104,262,0,P_PRESS) + arrowFrom('p8',130,262,0,P_PRESS) + `</g>`
+      + `<g class="stepel" data-step="2" data-hide-step="3" style="opacity:0">` + seg('lw','lb',0,'shape draw',P_PRESS) + seg('p8','p6',0,'shape draw',P_PRESS) + xmark(135,288,0) + `</g>`
+  },
+
+
+  {
+    tag: 'Stap 2 · Verdedigen · kern',
+    title: 'Middenblok: de 9 wacht, het blok kantelt',
+    bullets: [
+      '<b>Triggers:</b> een pass naar de flank van de tegenstander of een slechte aanname binnen het bereik van het blok.',
+      '<b>Niet drukken:</b> op de keeper, in de hoeken en bij een pass terug naar de centrale verdediger in zijn zestien. De 9 wacht tussen het grote vak en de middencirkel; bij een trigger loopt hij een bocht naar de balkant en sluit de pass terug en de wissel af.',
+      '<b>Waarom een middenblok?</b> In 11v11 telt buitenspel mee: met de achterlijn op de middenlijn zet één diepe pass de hele verdediging uit het spel. Iets lager (± 30 m van ons doel), maar niet opgesloten, geeft minder ruimte om diep te lopen.',
+      'De centrale verdediger aan de balkant dekt de rug van de 5 of de 2. De keeper blijft binnen zijn zestien.'
+    ],
+    dict: P_MID,
+    overlay: () => `<g class="fade" data-delay="200"><circle class="ball-dot" cx="458" cy="282" r="12"/></g>`
+      + arrowCurve('st',325,290,405,268,0,P_MID)
+      + arrowFrom('rw',505,446,900,P_MID)
+      + arrowFrom('am',340,421,900,P_MID)
+      + xmark(430,300,1900),
+    players: { ghosts: [
+      {id:'p8',  x:290, y:551, delay:1300},
+      {id:'p6',  x:430, y:541, delay:1300},
+      {id:'lw',  x:190, y:476, delay:1300},
+      {id:'lb',  x:170, y:651, delay:1700},
+      {id:'cb5', x:290, y:651, delay:1700},
+      {id:'cb4', x:420, y:641, delay:1700},
+      {id:'rb',  x:505, y:641, delay:1700}
+    ]}
+  },
+  {
+    tag: 'Stap 2 · Verdedigen · kern',
+    title: 'Bal door de middenlijn: het blok zakt samen terug naar een compacte 4-4-2',
+    bullets: [
+      'Komt de bal door de middenlijn, dan zakt het hele blok samen terug, in stappen, naar een compacte 4-4-2, niet opgesloten in de eigen zestien.',
+      'Eén speler (een centrale verdediger of de keeper) geeft het commando; de achterlijn blijft één lijn. Buitenspel zetten is een bonus.',
+      'Zone 14 is de belangrijkste zone: tot 6 spelers beschermen ze (de 4, 3, 6, 8, 10 en 9).'
+    ],
+    dict: P_LOSS,
+    players: { from: P_MID, moveDelay: 900, dim: ['gk','lb','rb','lw','rw'] },
+    overlay: () => zone14Own(0)
+      + `<rect class="block-zone fade" data-delay="1800" x="30" y="610" width="540" height="155"/>`
+  },
+  {
+    tag: 'Stap 2 · Verdedigen · verdieping',
+    title: 'Dekking: druk op de flank, het blok zakt mee naar de hoek',
+    steps: 1,
+    bullets: [
+      'We verdedigen in een 4-4-2. De bal komt op onze linkerflank, nog hoog: de 11 zet druk, de 5 dekt zijn rug en de 8 sluit de passlijn naar binnen. Het blok schuift mee.',
+      '<b>Klik:</b> gaat de bal naar de hoek, dan zakt het blok: de 5 zet druk en de 11 dekt zijn rug.',
+      'De 4, de 3 en de 2 vormen een lijn in onze zestien, de rest staat er compact voor. De keeper blijft dicht bij zijn doel.'
+    ],
+    dict: P_COVER,
+    players: { from: P_LOSS, moveDelay: 600, stepMoves: [P_COVER2] },
+    overlay: () => `<g class="fade" data-delay="200"><g data-moves='[[-2,226]]'><circle class="ball-dot" cx="40" cy="570" r="12"/></g></g>`
+      + `<g class="stepel" data-step="1" style="opacity:0">` + moveOverlay(P_COVER, P_COVER2, ['lw','p8','p6','rw'], 0) + `</g>`
+  },
+
+  {
+    tag: 'Omschakeling B− → B+ · verdieping',
+    title: 'Balwinst: eerst veilig, dan vooruit',
+    steps: 2,
+    bullets: [
+      '<b>Klik 1:</b> bal gewonnen: eerst veilig houden. Speel naar de dichtstbijzijnde vrije speler, liefst naar de 6 of naar de zijkant.',
+      '<b>Klik 2:</b> pas daarna vooruit, via de 10 of de 9, of naar de breedte.',
+      'Ondertussen herstelt de ploeg de 4-2-3-1: de 10 vooruit, de 8 terug naast de 6 (ons voorstel).'
+    ],
+    dict: P_LOSS,
+    overlay: () => passArrow('p8','p6',P_LOSS,1)
+      + passArrow('p6','st',P_LOSS,2)
+  },
+  {
+    kind: 'table',
+    tag: 'Rollen en besluit · kern',
+    title: 'Rolkaart: de hoofdopdracht per positie',
+    bullets: [
+      '<b>Richtlijnen, geen wetten.</b> <b>B+</b> = balbezit · <b>B−</b> = balverlies · <b>Omschakeling</b> = overgang B+ ↔ B−'
+    ],
+    table: {
+      compact: true,
+      headers: ['Positie', 'Hoofdopdracht', 'Opbouw / aanval (B+)', 'Omschakeling (B+ → B−)', 'Middenblok (B−)'],
+      rows: [
+        ['1', 'Ruimte achter de lijn dekken', 'Extra veldspeler, altijd een optie. Mag hoger staan als hij zich goed voelt, niet te ver van zijn doel', 'Blijft binnen zijn zestien, let op lange ballen', 'Dekt de ruimte achter de lijn'],
+        ['5 en 2', 'Verdedigen', 'Opbouw: breedte, alleen omhoog aan de balkant samen met de 11 of de 7. Positiespel: naar binnen, aan de balkant', 'Dekt de rug van de 11 of de 7', 'Houdt de lijn; de druk op de flank komt van de 11 of de 7'],
+        ['4 en 3', 'Centrum, de rug van de 5 en de 2, de lijn houden', 'Vierkant 3-4-6-8; kantelen als de 5 of de 2 aanvalt', 'Lijn houden, commando', 'Lijn houden, kantelt mee met het blok'],
+        ['6', 'Defensieve balans', 'Ankerpunt naast de 8; dekt de rug van de 8', 'Dekt de rug van de 8 en sluit de passlijn', 'Ankerpunt voor de verdediging; kantelt mee'],
+        ['8', 'Partner van de 6', 'Halve ruimte, een stap lager dan de 10; gaat mee naar voren als het kan, maar het offensieve werk is van de 10', 'Dichtstbij? Dan druk, anders terug met het blok', 'Naast de 6, houdt het blok compact'],
+        ['10', 'Verdeelt het spel', 'Tussen de lijnen, een stap hoger dan de 8; verbindt middenveld en aanval en brengt het spel naar de flanken en de 9', 'Dichtstbij? Dan druk, anders terug naast de 6', 'Naast de 9, voor de 6 en de 8; niet te diep'],
+        ['7 en 11', 'Breedte vooraan', 'Opbouw: halve ruimte. Positiespel: breedte, de 5 of de 2 stapt naar binnen. Aan de andere kant van de bal: breed blijven, het veld groot maken', 'Dichtstbij? Dan druk, anders terug; de 5 (of de 2) dekt zijn rug', 'Blijft compact; zet druk als het spel naar zijn flank gaat'],
+        ['9', 'Fixeert en presseert de opbouw', 'Fixeert de centrale verdedigers: ze volgen hem en rekken hun ploeg uit. Beweegt mee met de bal; mag zich laten zakken om aanspeelbaar te zijn. Altijd iemand dichtbij: de 10 of de 7/11 aan de kant van de bal', 'Dichtstbij? Dan druk, anders terug', 'Wacht tussen het grote vak en de middencirkel; bij een trigger loopt hij een bocht (banaan) naar de balkant']
+      ]
+    }
+  },
+  {
+    kind: 'table',
+    tag: 'Rollen en besluit · kern',
+    title: 'Samenvatting van het voorstel: de 4-2-3-1 als mogelijke basis',
+    bullets: [
+      'Een startpositie die de hoofdopdracht van elke jongen duidelijk maakt en de achterlijn beschermt.',
+      'Niet alles lukt meteen: het vraagt automatismen en afspraken. Open voor feedback, aanvullingen en ervaringen.'
+    ],
+    table: {
+      headers: ['Voorstel', 'Inhoud'],
+      rows: [
+        ['Aanpak', 'Eén systeem, in twee stappen. Stap 1: de kaart van de 4-2-3-1 en een paar regels (aanvallen: de 7 en de 11 breed, de 2 en de 5 breed als zij naar binnen gaan; verdedigen: samen als één blok), zonder namen van vormen of overgangen. Stap 2, als de jongens dit begrijpen: de vormen in aanval en verdediging. Maand 1: twee thema\'s (compact na balverlies, uitbouwen zonder de bal weg te geven voor ons eigen vak). Maand 2: bijsturen. Geen dogma\'s.'],
+        ['Basis', '4-2-3-1: elke positie heeft een hoofdopdracht en een startplek. Jongens wisselen regelmatig van positie (ook binnen een wedstrijd of per periode), zodat ze zich breed ontwikkelen.'],
+        ['Vorm per fase', 'Opbouw met vierkant en driehoeken, aanval vanuit de 4-2-3-1 (kan er als een 4-3-3 uitzien) met dekking van de rug, tegendruk van de dichtstbijzijnde speler als de ploeg er de krachten voor heeft (anders meteen terugzakken), middenblok, en komt de bal door de middenlijn, samen terug naar een compacte 4-4-2.'],
+        ['Verwachting', 'Verdedigen als ploeg, uitbouwen zonder angst, ook door het midden: een balverlies achteraan hoort bij het leren. Wie voorin staat, komt terug om te helpen, zodat het blok compact blijft en de ploeg niet in tweeën breekt. Succes meten we aan de opdracht voor een of twee wedstrijden, niet aan het resultaat. Frustratie hoort erbij als we iets nieuws proberen.'],
+        ['Prioriteit', 'Eerst verdedigen en uitbouwen via korte combinaties; lange passes zijn niet voor alle jongens haalbaar. Standaardsituaties vallen buiten dit voorstel.'],
+        ['Opvolging', 'Een co-trainer kijkt of de opdrachten van de periode worden uitgevoerd. Tijdens de wedstrijd tellen we één cijfer: spelers achter de bal bij balverlies.'],
+        ['Herziening', 'Na twee maanden kijken we samen met de jongens: wat werkt, wat past aan? Past de 4-2-3-1 of werkt een andere vorm beter? Geen dogma\'s: we passen aan wat we zien.']
+      ]
+    }
+  },
+  {
+    kind: 'divider',
+    tag: 'Bijlagen',
+    title: 'Bijlagen',
+    bullets: [
+      'Wat hierna volgt is een bijlage: achtergrond bij de presentatie, geen onderdeel van het voorstel.',
+      'Hoe er in 8v8 gespeeld kan worden, hoe elke opstelling naar de 4-2-3-1 overgaat, een mogelijke uitwerking in de training, en de bronnen.'
+    ]
+  },
+
+  {
+    kind: 'dual',
+    tag: 'Bijlage · Nu',
+    title: 'Voorbeelden uit 8v8',
+    bullets: [
+      '8v8 kent verschillende formaties. Als voorbeeld: de 2-1-3-1, de 3-3-1 en de 3-2-2.',
+      'De volgende dia\'s tonen hoe elk naar de 4-2-3-1 overgaat.'
+    ],
+    leftLabel: '2-1-3-1', leftDict: P8_213,
+    rightLabel: '3-3-1', rightDict: P8_331,
+    thirdLabel: '3-2-2', thirdDict: P8_322
+  },
+  {
+    kind: 'dual',
+    tag: 'Bijlage · 2-1-3-1 → 4-2-3-1',
+    title: 'Speelde je in een 2-1-3-1? Zo vind je je plek',
+    bullets: [
+      '<b>Wat blijft:</b> de twee verdedigers blijven de centrale verdedigers (de 4 en de 3), de 6 blijft de 6, en de 11, de 10, de 7 en de 9 blijven op hun plek.',
+      '<b>Wat is nieuw:</b> de 5 en de 2 en een tweede middenvelder, de 8.',
+      'De 8 en de 6 staan samen voor de verdediging, zodat niet één jongen alleen voor zone 14 staat. Ze kunnen wisselen: gaat de ene mee naar voren, dan blijft de andere.'
+    ],
+    leftLabel: 'jouw formatie · 2-1-3-1', leftDict: OLD_2131,
+    rightLabel: '11v11 · 4-2-3-1', rightDict: P,
+    rightOpts: { from: OLD_2131, newIds: ['lb','rb','p8'], moveDelay: 1200, newDelay: 2600 },
+    newIds: ['lb','rb','p8'], newLegend: 'oranje = nieuw voor jou',
+    rightOverlay: () => zone14Rect(600),
+    transition: true
+  },
+  {
+    kind: 'dual',
+    tag: 'Bijlage · 3-3-1 → 4-2-3-1',
+    title: 'Speelde je in een 3-3-1? Zo vind je je plek',
+    steps: 1,
+    stepText: ['▶ Klik of druk → als je als 10 speelde', '✓ Speelde je als 10: dan is de 8 nieuw'],
+    bullets: [
+      '<b>Wat blijft:</b> de 5, de 4 en de 2 blijven achteraan; de middenvelders aan de kant worden de 11 en de 7; de spits blijft de 9.',
+      '<b>Speelde je als middelste en liep je mee naar voren én terug?</b> Dan word je de 8. Nieuw zijn dan een tweede centrale verdediger (de 3), de 6 en de 10.',
+      '<b>Klik:</b> speelde je vooral aanvallend, dichter bij de spits? Dan word je de 10. Nieuw zijn dan de 3, de 6 en de 8.'
+    ],
+    leftLabel: 'jouw formatie · 3-3-1', leftDict: OLD_331,
+    leftAlt: { dict: OLD_331_B },
+    rightLabel: '11v11 · 4-2-3-1', rightDict: P,
+    rightOpts: { from: OLD_331, newIds: ['cb4','p6','am'], moveDelay: 1200, newDelay: 2600 },
+    rightAlt: { dict: P, opts: { from: OLD_331_B, newIds: ['cb4','p6','p8'], moveDelay: 1200, newDelay: 2600 } },
+    newIds: ['cb4','p6','am'], newLegend: 'oranje = nieuw voor jou',
+    rightOverlay: () => zone14Rect(600),
+    transition: true
+  },
+  {
+    kind: 'dual',
+    tag: 'Bijlage · 3-2-2 → 4-2-3-1',
+    title: 'Speelde je in een 3-2-2? Zo vind je je plek',
+    bullets: [
+      '<b>Wat blijft:</b> de 5, de 4 en de 2 blijven achteraan. De twee middenvelders worden de 6 en de 8; de twee spitsen worden de 9 en de 10, met de 10 achter de 9.',
+      '<b>Wat is nieuw:</b> een tweede centrale verdediger (de 3) en twee breedtespelers, de 7 en de 11.',
+      'De 10 speelt achter de 9 met de 7 en de 11 naast zich; de 6 en de 8 blijven samen voor de verdediging.'
+    ],
+    leftLabel: 'jouw formatie · 3-2-2', leftDict: OLD_322,
+    rightLabel: '11v11 · 4-2-3-1', rightDict: P,
+    rightOpts: { from: OLD_322, newIds: ['cb4','lw','rw'], moveDelay: 1200, newDelay: 2600 },
+    newIds: ['cb4','lw','rw'], newLegend: 'oranje = nieuw voor jou',
+    rightOverlay: () => zone14Rect(600),
+    transition: true
+  },
+
+  {
+    kind: 'dual',
+    tag: 'Bijlage · Balverlies',
+    title: 'Hoeveel jongens staan er achter de bal bij balverlies?',
+    bullets: [
+      'Blijven de 5, de 8, de 10, de 7 en de 11 hoog, dan staan er maar 4 spelers (3 verdedigers en de 6) achter de bal.',
+      'Met de afgesproken terugkeer zijn dat er 8: de achterlijn en het middenveld van 4.',
+      'Dat is wat het mentale beeld doet: de afspraak zit al in het hoofd. Tempo, tussenstand en spelsituatie bepalen hoe strikt we haar toepassen.'
+    ],
+    leftLabel: 'Zonder terugkeer', leftDict: Object.assign({}, P_ATTACK, { p6: {n:6, x:300, y:405} }),
+    leftOpts: { dim: ['lb','p8','am','lw','rw','st'] },
+    leftOverlay: () => `<rect class="block-zone fade" data-delay="200" x="30" y="380" width="540" height="130"/>`,
+    leftBadge: '4 achter de bal',
+    rightLabel: 'Met afgesproken terugkeer', rightDict: P_LOSS,
+    rightOpts: { dim: ['am','st'] },
+    rightOverlay: () => `<rect class="block-zone fade" data-delay="200" x="30" y="610" width="540" height="155"/>`,
+    rightBadge: '6 → 8 achter de bal'
+  },
+  {
+    kind: 'divider',
+    tag: 'Bijlage · Training',
+    title: 'Een mogelijke uitwerking in de training',
+    bullets: [
+      'Een voorbeeld op basis van ervaring, ter inspiratie.'
+    ]
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Training: principe',
+    title: 'Eerst veel balcontact, dan tactiek',
+    bullets: [
+      'In 8v8 hebben de jongens meer balcontact dan in 11v11: dat zien we in onze ervaring met U13 en U16 en in onderzoek (Oh en Joo 2018). Voetbal Vlaanderen noemt het een voordeel van 8v8.',
+      'Kleine spelvormen geven meer balcontact, passes, dribbels en schoten (Fernández-Espínola e.a. 2020; Clemente en Sarmento 2020) en iets betere techniek (Clemente e.a. 2021).',
+      'De tactiek kan zo opgebouwd worden, als een puzzel: eerst kleine situaties, dan de stukjes samen op het grote veld.'
+    ],
+    table: {
+      headers: ['Deel van de training', 'Inhoud'],
+      rows: [
+        ['Kleine spelvormen', '2v2 met joker, 3v3 op twee kleine velden; iedereen speelt'],
+        ['Afwerking', 'Als aanvulling, met veel ballen en korte rijen'],
+        ['Tactiek', 'Stap voor stap: oefenvormen, halfveld, middenblok, uitbouwen']
+      ]
+    }
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Training: opbouw',
+    title: 'Van klein naar groot: de stukjes samenzetten',
+    bullets: [
+      'Elke stap bouwt voort op de vorige. Wat de jongens in de kleine vormen leren, nemen ze mee naar het grote veld.',
+      'Zo groeit het systeem mee met de jongens: eerst de stukjes, dan het geheel.'
+    ],
+    table: {
+      headers: ['Stap', 'Vorm', 'Wat het traint'],
+      rows: [
+        ['1', '2v2 met joker op twee kleine velden', 'Veel balcontact, snelle beslissingen, driehoeken en de derde man'],
+        ['2', '3v3 op dezelfde velden', 'Hetzelfde met meer spelers; iedereen speelt'],
+        ['3', 'Oefenvorm 1: opbouw, balverlies, herstel', 'De automatismen als reeks: elke actie is het signaal voor de volgende'],
+        ['4', 'Oefenvorm 2: 6+K v 6, vrij spel', 'Alles samen in een grotere ruimte']
+      ]
+    }
+  },
+  {
+    tag: 'Bijlage · Training: spelvorm',
+    title: 'Spelvorm: 2v2 met joker en kleine doeltjes',
+    bullets: [
+      '<b>2v2</b> op een klein veld; twee velden naast elkaar in één helft van het veld; de andere helft is voor een andere ploeg. Aan elke kant staan twee kleine doeltjes naast elkaar, met de joker in het midden ertussen. Elk team heeft een joker aan de kant waar het naartoe aanvalt.',
+      'De joker moet de laatste zijn die de laatste pass geeft vóór het doelpunt: speel naar de joker, krijg de bal terug en scoor op een van de twee doeltjes. Zo wordt het 2+J v 2+J.',
+      '<b>Variant:</b> 3v3 op dezelfde twee velden. De groep wordt verdeeld in teams van 4 en 5, zodat iedereen meespeelt.',
+      '<b>Wat het traint:</b> veel balcontact, snelle beslissingen, driehoeken en de derde man (via de joker). Een joker gaf in onderzoek meer collectief succes (Clemente en Sarmento 2020).'
+    ],
+    dict: {},
+    overlay: () => jokerOverlay()
+  },
+  {
+    tag: 'Bijlage · Training: oefenvorm 1',
+    title: 'Oefenvorm 1: opbouw, balverlies, herstel',
+    bullets: [
+      '<b>Doel:</b> automatismen. Elke actie is het signaal voor de volgende, zonder wachttijd. Wie klaar is, schuift door. De keeper bepaalt de kant van de start; wat links getekend staat, gebeurt ook rechts. Hij hoeft niet te keepen: hij speelt met zijn centrale verdedigers, of in de variant met de 8 of de 6.',
+      '<b>a) Opbouw:</b> de keeper speelt op een centrale verdediger. Varianten: naar het midden (6 of 8) en afwerken op het doeltje bij de middenlijn; de 6 of 8 speelt terug op de centrale, die de 5 zoekt; of een muurtje met de 6. Het schot op het doeltje is de pass naar de 7 of de 11.',
+      '<b>b) Balverlies:</b> na het schot komt een blauwe speler met bal in een 1v1 tegen onze 5, die meteen druk zet. Ongeveer 6 seconden.',
+      '<b>c) Herstel:</b> na het 1v1 volgt meteen een diepe pass. De 5 loopt terug langs de kegels, de kortste weg binnendoor; de centrale mag meebeschermen, maar er is nog geen 2v1.'
+    ],
+    dict: P_EX,
+    overlay: () => exOverlay()
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Training: oefenvorm 2',
+    title: 'Oefenvorm 2: 6+K v 6, vrij spel met prikkels',
+    bullets: [
+      'Zonder de doeltjes in het veld; alleen de doeltjes bij de middenlijn blijven staan. Vrij spel, waarin de automatismen beloond kunnen worden.',
+      'Wij spelen met 6 spelers en de keeper tegen 6 blauwe spelers (de tegenstander).',
+      'Start met onze keeper. Het signaal is balverlies: wint blauw de bal, dan speelt blauw eerst naar zone 14, daarna een diepe pass, voorzet en doelpunt.'
+    ],
+    table: {
+      headers: ['Prikkel', 'Wat we kunnen belonen', 'Wat het traint'],
+      rows: [
+        ['Doelpunt na een zuivere opbouw', 'Telt dubbel als de bal in ons eigen derde niet verloren ging', 'Opbouw met de keeper, beslissingen bij de drukpunten'],
+        ['Bal terugwinnen in ongeveer 6 seconden', 'Doelpunt telt dubbel', 'Tegendruk: vertragen, niet insteken'],
+        ['Diepe pass van blauw na zone 14', 'De 5 die binnendoor terugloopt en dekt', 'Terugzakken langs de kortste weg'],
+        ['Schot op het doeltje bij de middenlijn', 'Geldt als pass naar de 7 of de 11, na minstens drie passes', 'Opbouw met doel, geen losse schoten']
+      ]
+    }
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Bronnen zone 14',
+    title: 'Bronnen over zone 14 en de opbouw',
+    bullets: [
+    ],
+    table: {
+      wrapFirst: true,
+      headers: ['Bron', 'Wat het ondersteunt'],
+      rows: [
+        ['Smith en Lyons (2017), "A strategic analysis of goals scored in open play in four FIFA World Cup football championships between 2002 and 2014", Int J Sports Science and Coaching', 'De meeste goals uit passes achter de verdediging of naar een speler op de lijn van de laatste verdediger kwamen uit passes vanuit zone 14+'],
+        ['Rees, James, Hughes, Taylor en Vuckovic (2010), "The use of Zone 14 as a strategic attacking area in the English Championship" (Middlesex University)', 'Zone 14 in 45,1% van de aanvallen (12 wedstrijden, 4 ploegen); succesvolle ploegen zetten meer van die balbezittingen om in schoten (43,2% tegen 28,8%)'],
+        ['Voetbal Vlaanderen, Formafoot: "Opbouwen tegen hoge druk bij 11v11"', 'Centraal eerste optie, keeper als extra veldspeler, tegendruk, wedstrijdvormen']
+      ]
+    }
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Bronnen balcontact',
+    title: 'Bronnen: balcontact en kleine spelvormen',
+    bullets: [
+    ],
+    table: {
+      wrapFirst: true,
+      headers: ['Bron', 'Wat het zegt'],
+      rows: [
+        ['Oh en Joo (2018), Journal of Exercise Rehabilitation', '79 U12-spelers uit zes Koreaanse eliteploegen speelden 8v8 en 11v11: meer balaanrakingen (27,2 vs 20,1), passes (14,1 vs 9,2) en geslaagde passes (9,9 vs 5,9) in 8v8'],
+        ['Voetbal Vlaanderen, "Waarom 2 jaar langer 8v8" (Jeugdcompetitiehervorming 2014-2015)', 'Sinds 2003-2004 "op basis van een wetenschappelijke studie (K.U. Leuven)"; U12 en U13 spelen 8v8, 11v11 vanaf U14. Voordelen van 8v8: meer balcontacten, dribbels, doelpogingen, decision making, leermomenten en fun'],
+        ['Fernández-Espínola e.a. (2020), Int J Environmental Research and Public Health, 47 studies', 'Minder spelers en een kleiner veld geven meer balcontacten per speler en dus meer technische acties; vooral voetbal, spelers onder 18'],
+        ['Clemente en Sarmento (2020), Human Movement, 37 studies', 'Kleine vormen (2v2 tot 4v4) meer passes, balcontacten, dribbels en schoten; een joker meer collectief succes; numerieke meerderheid verbeterde beslissen bij U11'],
+        ['Hafeni, Hamilton en Simmons (2015), Int J Exercise Science: Conference Proceedings', 'Twee ploegen U12 (34 jongens): de bal was het langst in het spel bij 4v4, dan 7v7, dan 11v11'],
+        ['Clemente e.a. (2025), Int J Sports Medicine, review', 'Kleinere formaten geven meer individuele acties (passes, dribbels, schoten)']
+      ]
+    }
+  },
+  {
+    kind: 'table',
+    tag: 'Bijlage · Bronnen kleine spelvormen',
+    title: 'Bronnen: effect van kleine spelvormen',
+    bullets: [
+      
+    ],
+    table: {
+      wrapFirst: true,
+      headers: ['Bron', 'Wat het zegt'],
+      rows: [
+        ['Clemente, Afonso en Sarmento (2021), PLoS ONE, overzicht van 12 reviews', 'Positieve effecten op conditie en technisch-tactisch gedrag'],
+        ['Clemente e.a. (2021), Frontiers in Psychology, meta-analyse', 'Klein tot matig effect op de techniek bij jongeren'],
+        ['Sarmento e.a. (2018), Int J Performance Analysis in Sport, 77 studies', 'Veldgrootte, aantallen, doeltjes en regels sturen techniek, tactiek en belasting'],
+        ['Pizarro, Práxedes e.a. (2019), Int J Sports Science and Coaching', '14 sessies met kleine en aangepaste spelen bij 19 spelers U12: betere beslissingen bij passes'],
+        ['KNVB, "De inhoud van de training"', 'Voetbalvormen van 1v1 tot 4v4, dan partijspel; bij lange wachttijd de groep splitsen']
+      ]
+    }
+  }
+];
+
+// ---------- render ----------
+const stage = document.getElementById('stage');
+const counter = document.getElementById('counter');
+const dotsWrap = document.getElementById('dots');
+let current = 0;
+
+function buildSlideDOM(slide, index){
+  const section = document.createElement('section');
+  section.className = slide.roomy ? 'slide roomy' : 'slide';
+  section.dataset.index = index;
+
+  const bullets = slide.bullets.map(b=>`<li>${b}</li>`).join('');
+  if (slide.kind === 'toc'){
+    section.className = 'slide toc-slide';
+    section.innerHTML = `<h2>${slide.title}</h2><ul>${slide.toc.map(t=>`<li><a onclick="goTo(${t[1]-1})"><span>${t[0]}</span><em>${t[1]===t[2]?t[1]:t[1]+'–'+t[2]}</em></a></li>`).join('')}</ul><p class="toc-note">${slide.tocNote}</p>`;
+    return section;
+  }
+  if (slide.kind === 'cover'){
+    section.className = 'slide cover';
+    section.innerHTML = `<span class="kicker">${slide.tag}</span><h1>${slide.title}</h1><p class="sub">${slide.sub}</p><div class="by">${slide.by}</div>`;
+    return section;
+  }
+  if (slide.kind === 'divider'){
+    section.className = 'slide divider';
+    section.innerHTML = `<span class="tag">${slide.tag}</span><h2>${slide.title}</h2><ul>${bullets}</ul>`;
+    return section;
+  }
+
+  let visual = '';
+  if (slide.kind === 'dual'){
+    const divider = slide.transition
+      ? `<div class="dual-arrow" aria-hidden="true">→</div>`
+      : (slide.thirdDict ? '' : `<div class="dual-divider" aria-hidden="true">vs.</div>`);
+    const leftOpts = slide.leftOpts || {};
+    const rightOpts = slide.rightOpts || {newIds: slide.newIds||[]};
+    visual = `
+      <div class="dual-pitch${slide.thirdDict ? ' triple' : ''}">
+        <div class="mini">
+          <svg viewBox="0 0 600 950" role="img" aria-label="${slide.leftLabel}">
+            ${PITCH_BG}
+            ${slide.leftAlt
+              ? `<g class="players-layer" data-hide-step="1">${playersSVG(leftOpts, slide.leftDict)}</g><g class="players-layer stepel" data-step="1">${playersSVG(slide.leftAlt.opts||{}, slide.leftAlt.dict)}</g>`
+              : `<g class="players-layer">${playersSVG(leftOpts, slide.leftDict)}</g>`}
+            <g class="overlay-layer">${slide.leftOverlay ? slide.leftOverlay() : ''}</g>
+          </svg>
+          <span class="mini-label">${slide.leftLabel}</span>
+          ${slide.leftBadge ? `<span class="count-badge">${slide.leftBadge}</span>` : ''}
+        </div>
+        ${divider}
+        <div class="mini">
+          <svg viewBox="0 0 600 950" role="img" aria-label="${slide.rightLabel}">
+            ${PITCH_BG}
+            ${slide.rightAlt
+              ? `<g class="players-layer" data-hide-step="1">${playersSVG(rightOpts, slide.rightDict)}</g><g class="players-layer stepel" data-step="1">${playersSVG(slide.rightAlt.opts||{}, slide.rightAlt.dict)}</g>`
+              : `<g class="players-layer">${playersSVG(rightOpts, slide.rightDict)}</g>`}
+            <g class="overlay-layer">${slide.rightOverlay ? slide.rightOverlay() : ''}</g>
+          </svg>
+          <span class="mini-label">${slide.rightLabel}</span>
+          ${(slide.newIds && slide.newIds.length) ? `<span class="new-legend"><i class="odot"></i>${slide.newLegend || 'nieuw in de basiself'}</span>` : ''}
+          ${slide.rightBadge ? `<span class="count-badge">${slide.rightBadge}</span>` : ''}
+        </div>
+        ${slide.thirdDict ? `${divider}<div class="mini">
+          <svg viewBox="0 0 600 950" role="img" aria-label="${slide.thirdLabel}">
+            ${PITCH_BG}
+            <g class="players-layer">${playersSVG({}, slide.thirdDict)}</g>
+          </svg>
+          <span class="mini-label">${slide.thirdLabel}</span>
+        </div>` : ''}
+      </div>`;
+  } else if (slide.kind === 'table'){
+    const hdr = slide.table.headers || ['', '4-2-3-1', '4-3-3'];
+    const head = hdr.map(h=>`<th>${h}</th>`).join('');
+    const rows = slide.table.rows.map(r=>`
+      <tr>${r.map((c,k)=>`<td${k===0?(slide.table.wrapFirst?' class="crit wrap"':' class="crit"'):''}>${c}</td>`).join('')}</tr>`).join('');
+    visual = `
+      <table class="compare-table${slide.table.highlightLast ? ' hl-last' : ''}${slide.table.compact ? ' compact' : ''}">
+        <thead><tr>${head}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  } else {
+    visual = `
+      <svg viewBox="0 0 600 950" role="img" aria-label="${slide.title}">
+        ${PITCH_BG}
+        <g class="players-layer">${playersSVG(slide.players||{}, slide.dict || P)}</g>
+        <g class="overlay-layer">${slide.overlay ? slide.overlay() : ''}</g>
+      </svg>`;
+  }
+
+  section.innerHTML = `
+    <div class="panel-text">
+      <span class="tag">${slide.tag}</span>
+      <h2>${slide.title}</h2>
+      <ul>${bullets}</ul>
+      ${slide.steps ? '<div class="step-hint" id="stepHint"></div>' : ''}
+    </div>
+    <div class="panel-pitch">${visual}</div>
+  `;
+  return section;
+}
+
+function animate(section){
+  const draws = section.querySelectorAll('.draw');
+  const fades = section.querySelectorAll('.fade');
+  section.querySelectorAll('.stepel').forEach(el=>{ el.style.opacity = 0; });
+  const players = section.querySelectorAll('.player');
+
+  draws.forEach(el=>{
+    let len = 100;
+    try { len = el.getTotalLength(); } catch(e) {}
+    el.style.transition = 'none';
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+  });
+  fades.forEach(el=>{ el.style.transition = 'none'; el.style.opacity = 0; });
+  players.forEach(el=>{
+    el.style.transition = 'none';
+    const isNew = el.classList.contains('new-arrival');
+    const moving = el.dataset.dx !== undefined;
+    el.style.opacity = 0;
+    el.style.transform = moving
+      ? `translate(${el.dataset.dx}px, ${el.dataset.dy}px)`
+      : (isNew ? 'translateY(-10px) scale(.55)' : 'translateY(6px)');
+  });
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      draws.forEach(el=>{
+        const delay = el.dataset.delay || 0;
+        el.style.transition = `stroke-dashoffset .9s ease ${delay}ms`;
+        el.style.strokeDashoffset = 0;
+      });
+      fades.forEach(el=>{
+        const delay = el.dataset.delay || 0;
+        el.style.transition = `opacity .7s ease ${delay}ms`;
+        el.style.opacity = 1;
+      });
+      players.forEach((el,i)=>{
+        const isDim = el.classList.contains('dim');
+        const isNew = el.classList.contains('new-arrival');
+        const delay = isNew ? (parseFloat(el.dataset.ndelay) || 900) + i*60 : i*35;
+        const moving = el.dataset.dx !== undefined;
+        if (moving){
+          const md = parseFloat(el.dataset.mdelay) || 1000;
+          el.style.transition = `opacity .45s ease ${delay}ms, transform 1.1s cubic-bezier(.45,.05,.25,1) ${md}ms`;
+          el.style.opacity = isDim ? 0.4 : 1;
+          el.style.transform = 'translate(0px, 0px)';
+        } else {
+          el.style.transition = `opacity .45s ease ${delay}ms, transform .45s cubic-bezier(.34,1.56,.64,1) ${delay}ms`;
+          el.style.opacity = isDim ? 0.4 : 1;
+          el.style.transform = 'translateY(0) scale(1)';
+        }
+      });
+    });
+  });
+}
+
+function renderDots(){
+  dotsWrap.innerHTML = `<div class="bar" aria-hidden="true"><i style="width:${((current+1)/SLIDES.length*100).toFixed(1)}%"></i></div>`;
+}
+
+let stepState = 0;
+function updateHint(){
+  const h = document.getElementById('stepHint');
+  if (!h) return;
+  const n = SLIDES[current].steps;
+  const st = SLIDES[current].stepText;
+  h.textContent = st ? st[stepState < n ? 0 : 1] : (stepState < n ? `▶ Klik of druk → voor stap ${stepState+1} van ${n}` : '✓ Alle stappen getoond');
+}
+function showStep(n, on){
+  const el = stage.querySelectorAll(`.stepel[data-step="${n}"]`);
+  el.forEach(e=>{ e.style.transition = 'opacity .8s ease'; e.style.opacity = on ? 1 : 0; });
+  stage.querySelectorAll('[data-moves]').forEach(e=>{
+    const mv = JSON.parse(e.dataset.moves);
+    const k = on ? n : n-1;
+    const o = k > 0 && mv[k-1] ? mv[k-1] : [0,0];
+    e.style.transition = 'transform 1.2s cubic-bezier(.45,.05,.25,1)';
+    e.style.transform = `translate(${o[0]}px, ${o[1]}px)`;
+  });
+  stage.querySelectorAll(`[data-hide-step="${n}"]`).forEach(e=>{ e.style.transition = 'opacity .6s ease'; e.style.opacity = on ? 0 : 1; });
+}
+function forward(){
+  const n = SLIDES[current].steps || 0;
+  if (stepState < n){ stepState++; showStep(stepState, true); updateHint(); }
+  else goTo(current+1);
+}
+function backward(){
+  if (stepState > 0){ showStep(stepState, false); stepState--; updateHint(); }
+  else goTo(current-1);
+}
+
+function goTo(index){
+  stepState = 0;
+  current = Math.max(0, Math.min(SLIDES.length - 1, index));
+  stage.innerHTML = '';
+  const section = buildSlideDOM(SLIDES[current], current);
+  section.classList.add('active');
+  stage.appendChild(section);
+  animate(section);
+  counter.textContent = `${current+1} / ${SLIDES.length}`;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === SLIDES.length - 1;
+  renderDots();
+  updateHint();
+}
+
+document.getElementById('prevBtn').addEventListener('click', backward);
+document.getElementById('nextBtn').addEventListener('click', forward);
+stage.addEventListener('click', (e)=>{
+  if ((SLIDES[current].steps||0) > stepState && e.target.closest('.panel-pitch')) forward();
+});
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'ArrowRight') forward();
+  if (e.key === 'ArrowLeft') backward();
+});
+
+goTo(0);
+</script>
+</body>
+</html>
+
+</body></html>
