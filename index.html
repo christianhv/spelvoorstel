@@ -1393,7 +1393,7 @@ function goTo(index){
   const section = buildSlideDOM(SLIDES[current], current);
   section.classList.add('active');
   stage.appendChild(section);
-  if (SLIDES[current].kind === 'toc') stage.insertAdjacentHTML('beforeend', '<a class="pdf-dl" href="Spelvoorstel-4-2-3-1.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span>PDF downloaden</span></a>');
+  if (SLIDES[current].kind === 'toc' && /(^|\.)github\.io$|^$/.test(location.hostname)) stage.insertAdjacentHTML('beforeend', '<a class="pdf-dl" href="Spelvoorstel-4-2-3-1.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span>PDF downloaden</span></a>');
   animate(section);
   counter.textContent = `${current+1} / ${SLIDES.length}`;
   homeBtn.style.visibility = (SLIDES[current].kind==='cover'||SLIDES[current].kind==='toc') ? 'hidden' : 'visible';
